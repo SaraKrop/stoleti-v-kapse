@@ -240,3 +240,4 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .newb-i{display:grid;justify-items:center;gap:6px;max-width:120px}
 .newb-i .mdl{width:96px;height:96px;animation:stamp .7s .3s ease both}
 .newb-i b{font-size:15px}
+.sub{margin:-8px 0 14px;font-size:14px;font-weight:600;color:var(--mut)}
