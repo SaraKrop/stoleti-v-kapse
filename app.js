@@ -1,0 +1,187 @@
+/* Hra: Století v kapse */
+(()=>{
+const R='#d7141a';
+const ICON={
+ flag:`<rect x="10" y="8" width="5" height="66" fill="currentColor"/><path d="M15 12h54v36H15z" fill="#fff"/><path d="M15 30h54v18H15z" fill="${R}"/><path d="M15 12l27 18-27 18z" fill="#11457e" stroke="#fff" stroke-width="2"/>`,
+ hat:`<ellipse cx="40" cy="58" rx="32" ry="8" fill="currentColor"/><path d="M22 58c0-26 6-38 18-38s18 12 18 38z" fill="currentColor"/><rect x="22" y="46" width="36" height="6" fill="${R}"/>`,
+ book:`<path d="M10 18c12-4 22-2 30 4v44c-8-6-18-8-30-4z" fill="currentColor"/><path d="M70 18c-12-4-22-2-30 4v44c8-6 18-8 30-4z" fill="currentColor" opacity=".7"/>`,
+ people:`<g fill="currentColor"><circle cx="20" cy="30" r="8"/><circle cx="40" cy="24" r="9"/><circle cx="60" cy="30" r="8"/><path d="M8 66c0-14 6-22 12-22s12 8 12 22zM27 66c0-18 6-28 13-28s13 10 13 28zM48 66c0-14 6-22 12-22s12 8 12 22z"/></g>`,
+ shoe:`<path d="M10 50V28h18c4 10 14 14 30 16 8 1 12 6 12 12H10z" fill="currentColor"/><rect x="10" y="56" width="60" height="6" fill="${R}"/>`,
+ cloud:`<path d="M20 52a14 14 0 0 1 4-27 18 18 0 0 1 34 4 12 12 0 0 1 2 23z" fill="currentColor"/><path d="M38 54l-6 14h8l-4 10 12-16h-8l4-8z" fill="#ffd400"/>`,
+ map:`<path d="M10 18l20-6 20 6 20-6v50l-20 6-20-6-20 6z" fill="currentColor"/><path d="M30 12v50M50 18v50" stroke="${R}" stroke-width="3"/>`,
+ bunker:`<path d="M8 66l8-26h48l8 26z" fill="currentColor"/><rect x="28" y="48" width="24" height="6" rx="2" fill="${R}"/><path d="M16 40c6-10 42-10 48 0" fill="currentColor"/>`,
+ pen:`<path d="M54 10l16 16-36 36-20 4 4-20z" fill="currentColor"/><path d="M18 50l12 12" stroke="${R}" stroke-width="4"/>`,
+ cut:`<circle cx="22" cy="58" r="10" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="58" cy="58" r="10" fill="none" stroke="currentColor" stroke-width="6"/><path d="M28 50L60 10M52 50L20 10" stroke="currentColor" stroke-width="6"/><path d="M6 30h68" stroke="${R}" stroke-width="3" stroke-dasharray="6 5"/>`,
+ snow:`<g stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M40 10v60M14 25l52 30M66 25L14 55"/></g><circle cx="40" cy="40" r="7" fill="${R}"/>`,
+ plane:`<path d="M40 6c4 0 6 6 6 14v12l26 14v8l-26-6v14l8 6v6l-14-4-14 4v-6l8-6V48L8 54v-8l26-14V20c0-8 2-14 6-14z" fill="currentColor"/><circle cx="40" cy="26" r="3" fill="${R}"/>`,
+ target:`<circle cx="40" cy="40" r="30" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="40" cy="40" r="16" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="40" cy="40" r="5" fill="${R}"/>`,
+ candle:`<rect x="30" y="34" width="20" height="40" rx="3" fill="currentColor"/><path d="M40 6c8 10 8 18 0 24-8-6-8-14 0-24z" fill="#ffb300"/><path d="M40 16c3 5 3 9 0 12-3-3-3-7 0-12z" fill="${R}"/>`,
+ vote:`<rect x="12" y="38" width="56" height="34" rx="4" fill="currentColor"/><rect x="24" y="8" width="32" height="40" rx="2" fill="#fff"/><path d="M30 28l7 7 13-16" stroke="${R}" stroke-width="5" fill="none"/><rect x="20" y="44" width="40" height="5" fill="${R}"/>`,
+ phone:`<path d="M10 30c0-10 60-10 60 0v8H54v-8H26v8H10z" fill="currentColor"/><path d="M22 42h36l8 28H14z" fill="currentColor"/><circle cx="40" cy="56" r="8" fill="${R}"/>`,
+ fist:`<rect x="18" y="20" width="44" height="30" rx="8" fill="currentColor"/><path d="M26 50h28v24H26z" fill="currentColor"/><path d="M29 20v14M40 20v14M51 20v14" stroke="${R}" stroke-width="3"/>`,
+ tractor:`<rect x="12" y="34" width="36" height="16" fill="currentColor"/><rect x="34" y="18" width="18" height="18" fill="currentColor"/><circle cx="54" cy="56" r="14" fill="currentColor"/><circle cx="20" cy="60" r="10" fill="currentColor"/><circle cx="54" cy="56" r="5" fill="${R}"/>`,
+ coin:`<circle cx="40" cy="40" r="30" fill="currentColor"/><circle cx="40" cy="40" r="22" fill="none" stroke="${R}" stroke-width="4"/><text x="40" y="50" text-anchor="middle" font-size="26" font-weight="900" fill="${R}">Kč</text>`,
+ statue:`<rect x="10" y="62" width="60" height="10" fill="currentColor"/><g fill="currentColor"><rect x="30" y="20" width="20" height="42"/><circle cx="40" cy="12" r="8"/><rect x="14" y="34" width="12" height="28"/><rect x="54" y="34" width="12" height="28"/></g><rect x="30" y="30" width="20" height="4" fill="${R}"/>`,
+ film:`<rect x="8" y="18" width="64" height="44" rx="4" fill="currentColor"/><g fill="${R}">${[14,28,42,56].map(x=>`<rect x="${x}" y="22" width="8" height="6"/><rect x="${x}" y="52" width="8" height="6"/>`).join('')}</g>`,
+ flower:`<g fill="currentColor"><circle cx="40" cy="22" r="11"/><circle cx="24" cy="36" r="11"/><circle cx="56" cy="36" r="11"/><circle cx="30" cy="52" r="11"/><circle cx="50" cy="52" r="11"/></g><circle cx="40" cy="40" r="8" fill="${R}"/>`,
+ tank:`<rect x="8" y="44" width="64" height="20" rx="10" fill="currentColor"/><rect x="18" y="30" width="34" height="16" rx="4" fill="currentColor"/><rect x="50" y="34" width="26" height="5" fill="currentColor"/><g fill="${R}"><circle cx="20" cy="54" r="4"/><circle cx="34" cy="54" r="4"/><circle cx="48" cy="54" r="4"/><circle cx="62" cy="54" r="4"/></g>`,
+ sign:`<rect x="36" y="20" width="6" height="56" fill="currentColor"/><path d="M10 12h50l12 10-12 10H10z" fill="currentColor"/><path d="M20 22h28" stroke="${R}" stroke-width="4"/>`,
+ puck:`<ellipse cx="40" cy="52" rx="28" ry="10" fill="currentColor"/><rect x="12" y="40" width="56" height="12" fill="currentColor"/><ellipse cx="40" cy="40" rx="28" ry="10" fill="${R}"/>`,
+ house:`<path d="M8 40L40 12l32 28z" fill="${R}"/><rect x="16" y="38" width="48" height="34" fill="currentColor"/><rect x="34" y="50" width="12" height="22" fill="${R}"/>`,
+ eye:`<path d="M6 40c18-26 50-26 68 0-18 26-50 26-68 0z" fill="currentColor"/><circle cx="40" cy="40" r="12" fill="${R}"/>`,
+ clock:`<circle cx="40" cy="40" r="30" fill="currentColor"/><path d="M40 22v20l12 8" stroke="${R}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+ castle:`<path d="M8 72V34h10v8h8v-8h10v8h8v-8h10v8h8v-8h10v38z" fill="currentColor"/><rect x="34" y="12" width="12" height="22" fill="currentColor"/><path d="M46 12h14l-4 5 4 5H46z" fill="${R}"/><rect x="34" y="52" width="12" height="20" fill="${R}"/>`,
+ wave:`<path d="M4 44c10-10 18-10 26 0s18 10 26 0 16-10 20-4v36H4z" fill="currentColor"/><path d="M4 30c10-10 18-10 26 0s18 10 26 0 16-10 20-4" stroke="${R}" stroke-width="5" fill="none"/>`,
+ shield:`<path d="M40 6l28 10v22c0 18-12 30-28 36C24 68 12 56 12 38V16z" fill="currentColor"/><path d="M40 22l5 10h11l-9 7 4 11-11-7-11 7 4-11-9-7h11z" fill="${R}"/>`,
+ stars:`<circle cx="40" cy="40" r="32" fill="currentColor"/>${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<circle cx="${(40+21*Math.cos(a)).toFixed(1)}" cy="${(40+21*Math.sin(a)).toFixed(1)}" r="3.5" fill="#ffd400"/>`}).join('')}`
+};
+const ico=k=>`<svg viewBox="0 0 80 80" aria-hidden="true">${ICON[k]||ICON.flag}</svg>`;
+const SPECIAL=[{id:"perfect",i:"✓",n:"Bez chyby",d:"Kapitola bez jediné chyby"},{id:"combo",i:"×5",n:"Kombo ×5",d:"Pět správně za sebou"},{id:"streak",i:"3",n:"Tři dny v kuse",d:"Hraj tři dny po sobě"}];
+const $=s=>document.querySelector(s);
+const today=()=>new Date().toISOString().slice(0,10);
+let S={xp:0,streak:0,last:"",done:{},badges:[]};
+try{const r=localStorage.getItem("stoleti");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+if(S.badges.includes("b1")){S.badges=S.badges.map(b=>({b1:"c1",b2:"perfect",b3:"combo",b4:"streak"}[b]||b))}
+const save=()=>{try{localStorage.setItem("stoleti",JSON.stringify(S))}catch(e){};window.Sync&&Sync.push(S)};
+const lvl=()=>1+Math.floor(S.xp/150);
+const app=$("#app");
+let CH=[],G=null,pick=null;
+const award=id=>{if(S.badges.includes(id))return false;S.badges.push(id);return true};
+const isOpen=c=>c.id===1||!!S.done[c.id-1];
+function tickStreak(){const t=today();if(S.last===t)return;const y=new Date(Date.now()-864e5).toISOString().slice(0,10);S.streak=S.last===y?S.streak+1:1;S.last=t;if(S.streak>=3)award("streak")}
+function stats(){return `<div class="stats">${window.Sync?Sync.chip():""}<span class="chip">Úroveň ${lvl()}</span><span class="chip" id="xpc"><b>${S.xp}</b> XP</span><span class="chip">🔥 ${S.streak}</span></div>`}
+function tramScene(){return `<svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <g fill="currentColor" opacity=".14"><rect x="10" y="40" width="40" height="80"/><rect x="56" y="22" width="30" height="98"/><path d="M92 120V50l20-26 20 26v70z"/><rect x="140" y="56" width="50" height="64"/><path d="M300 120V60h20V30l8-14 8 14v30h20v60z"/><rect x="362" y="44" width="34" height="76"/></g>
+ <line x1="0" y1="30" x2="400" y2="30" stroke="currentColor" stroke-width="1.5" opacity=".5"/><rect x="0" y="104" width="400" height="4" fill="currentColor" opacity=".5"/>
+ <g class="tramg"><g transform="translate(150 50)"><line x1="40" y1="-20" x2="30" y2="6" stroke="currentColor" stroke-width="2"/><rect x="0" y="6" width="110" height="44" rx="10" fill="${R}"/><rect x="0" y="30" width="110" height="7" fill="#f4efe2"/><g fill="#f4efe2">${[10,34,58,82].map(x=>`<rect x="${x}" y="12" width="18" height="13" rx="2"/>`).join("")}</g><circle cx="24" cy="52" r="6" fill="#0c1424"/><circle cx="86" cy="52" r="6" fill="#0c1424"/></g></g></svg>`}
+const count=(c,k)=>c.items.filter(x=>x.k===k).length;
+
+window.goHome=()=>home();
+function home(){
+ const next=CH.find(c=>isOpen(c)&&!S.done[c.id])||CH[CH.length-1];
+ const ch=CH.find(c=>c.id===pick&&isOpen(c))||next,best=S.done[ch.id];
+ const nDone=Object.keys(S.done).length;
+ const rows=CH.map((c,i)=>{
+  const done=!!S.done[c.id],open=isOpen(c),cur=c.id===ch.id;
+  return `<li class="row ${done?"done":""} ${cur?"cur":""} ${open?"":"lock"}" style="animation-delay:${i*40}ms">
+   <span class="mk">${done&&!cur?"✓":open?c.id:"🔒"}</span>
+   <${open?`button class="rt rb" data-c="${c.id}"`:`div class="rt"`}><span class="yr">${c.y}</span>${cur?`<span class="tag">Vybráno</span>`:done?`<span class="tag ok">${S.done[c.id].score}/${S.done[c.id].max}</span>`:open?`<span class="tag">Otevřeno</span>`:""}<span class="nm">${c.n}</span><span class="small">${c.t}</span></${open?"button":"div"}></li>`}).join("");
+ const steps=ch.items.length,mins=Math.max(5,Math.round(steps*0.4));
+ app.innerHTML=`<div class="top"><span class="logo">Století v kapse</span>${stats()}</div>
+ <div class="home"><div class="col1">
+  <section class="hero"><div class="scene">${tramScene()}</div><div class="body">
+   <div class="lbl">Zastávka ${ch.id} z ${CH.length} · ${ch.y}</div><h2>${ch.n}</h2>
+   <p>${count(ch,"story")} krátkých příběhů, tři hry a boss kvíz. Zhruba ${mins} minut.</p>
+   <div class="meter"><i style="width:${best?Math.round(best.score/best.max*100):0}%"></i></div>
+   <button class="btn red wide" id="go">${best?`Jet znovu · nejlépe ${best.score}/${best.max}`:"Nastoupit"}</button>
+  </div></section>
+  <section style="margin-top:28px"><h3>Odznaky <span class="small">${S.badges.length} z ${CH.length+SPECIAL.length}</span></h3>
+   <div class="medals">${CH.map(c=>{const g=S.badges.includes("c"+c.id);return `<div class="medal ${g?"got":""}" title="${c.badge.n}"><span class="bi">${g?c.badge.i:"?"}</span><span>${g?c.badge.n:"Zastávka "+c.id}</span></div>`}).join("")}</div>
+   <div class="badges" style="margin-top:10px">${SPECIAL.map(b=>`<div class="badge ${S.badges.includes(b.id)?"got":""}"><span class="bi">${b.i}</span><span><b>${b.n}</b>${b.d}</span></div>`).join("")}</div></section>
+ </div>
+ <section><h3>Celá trasa 1918 → 2010 <span class="small">${nDone} z ${CH.length}</span></h3><ol class="route">${rows}</ol></section></div>`;
+ $("#go").onclick=()=>start(ch);
+ app.querySelectorAll(".rb").forEach(b=>b.onclick=()=>{pick=+b.dataset.c;home();if(innerWidth<820)scrollTo({top:0,behavior:"smooth"})});
+}
+
+function start(ch){G={ch,i:0,score:0,max:0,combo:0,err:0};tickStreak();save();step()}
+function setBar(html,cls){const b=$("#abar");b.className="abar "+(cls||"");b.innerHTML=html?`<div class="abin">${html}</div>`:""}
+function step(){
+ const it=G.ch.items,s=it[G.i];if(!s)return finish();
+ const pr=Math.round(G.i/it.length*100),prev=G.i?Math.round((G.i-1)/it.length*100):0;
+ const nStory=count(G.ch,"story"),storyN=it.slice(0,G.i+1).filter(x=>x.k==="story").length;
+ const opts=s.o?`<div class="opts">${s.o.map((o,j)=>`<button class="opt" data-v="${j}">${o}</button>`).join("")}</div>`:"";
+ let body="";
+ if(s.k==="story")body=`<div class="kind">Příběh ${storyN} z ${nStory}</div><div class="story"><div class="pic"><span class="big">${s.big}</span>${ico(s.ic)}</div><div class="txt"><h3>${s.h}</h3>${s.p.map(x=>`<p>${x}</p>`).join("")}<div class="wink">${s.w}</div></div></div>`;
+ if(s.k==="order")body=`<div class="kind">Hra · Časová osa</div><div class="q">${s.h}</div><p class="how">Přetáhni údaj na správnou událost. Můžeš i ťuknout na údaj a pak na událost.</p><div class="events" id="evs"></div><div class="pool" id="pool"></div>`;
+ if(s.k==="tf")body=`<div class="kind">Hra · Pravda, nebo mýtus?</div><div class="q">${s.s}</div><p class="how">Rozhodni, jestli tvrzení platí.</p><div class="tf"><button class="opt" data-v="1"><span>✓</span>Pravda</button><button class="opt" data-v="0"><span>✗</span>Mýtus</button></div>`;
+ if(s.k==="who")body=`<div class="kind">Hra · Hádej osobnost</div><div class="q">Kdo to je?</div><p class="how">Všechny indicie popisují <b>jednoho člověka</b>. Čím méně indicií potřebuješ, tím víc XP.</p><div class="dossier"><div class="avatar">?</div><ul class="clues" id="clues"></ul></div>${opts}<div style="text-align:center"><button class="lnk" id="more">Ukázat další indicii</button></div>`;
+ if(s.k==="mc"){const bi=G.i-it.findIndex(x=>x.k==="mc")+1;body=`<div class="kind">Boss kvíz · ${bi} z ${count(G.ch,"mc")}</div><div class="q">${s.q}</div><p class="how">Vyber jednu odpověď.</p>${opts}`}
+ app.innerHTML=`<div class="play"><div class="ph"><button class="x" id="quit" aria-label="Zpět na trasu">×</button><div class="bar"><i id="pb" style="width:${prev}%"></i></div><span class="chip" id="xpc"><b>${S.xp}</b> XP</span></div><div class="stage" id="stage">${body}</div></div><div id="abar" class="abar hide"></div>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{const p=$("#pb");if(p)p.style.width=pr+"%"}));
+ scrollTo(0,0);
+ $("#quit").onclick=()=>{G=null;home()};
+ if(s.k==="story"){setBar(`<button class="btn wide" id="next">${storyN===nStory?"Jdeme hrát":"Dál"}</button>`);$("#next").onclick=next}
+ if(s.k==="tf"||s.k==="mc"||s.k==="who")choice(s);
+ if(s.k==="order")order(s);
+}
+const next=()=>{G.i++;step()};
+
+function choice(s){
+ G.max+=10;let shown=1;
+ const drawClues=()=>{if(s.k!=="who")return;$("#clues").innerHTML=s.c.slice(0,shown).map((c,j)=>`<li><small>${j+1}.</small>${c}</li>`).join("");const m=$("#more");if(m)m.hidden=shown>=s.c.length};
+ drawClues();
+ if($("#more"))$("#more").onclick=()=>{shown++;drawClues()};
+ const isRight=v=>s.k==="tf"?(v===1)===s.a:v===s.a;
+ app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+  const v=+b.dataset.v,right=isRight(v);
+  app.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(isRight(+o.dataset.v))o.classList.add("ok")});
+  if(!right)b.classList.add("bad");
+  const xp=s.k==="who"?[20,15,10][Math.min(shown,3)-1]:10;
+  if(s.k==="who"){shown=s.c.length;drawClues();if($("#more"))$("#more").hidden=true}
+  result(right,s.e,xp);
+ });
+}
+
+function order(s){
+ G.max+=10;
+ const years=s.items.map(x=>x.y).sort(()=>Math.random()-.5);
+ const place=s.items.map(()=>null);let sel=null,done=false;
+ const draw=()=>{
+  $("#evs").innerHTML=s.items.map((it,j)=>{const y=place[j];const st=done?(y===it.y?"ok":"bad"):"";return `<div class="ev"><span>${it.t}</span><div class="drop ${y!=null?"filled":""} ${st}" data-slot="${j}">${y!=null?`<button class="ychip" data-y="${y}" data-from="${j}">${y}</button>`:""}${done&&y!==it.y?`<span class="fix">${it.y}</span>`:""}</div></div>`}).join("");
+  const free=years.filter(y=>!place.includes(y));
+  $("#pool").innerHTML=free.length?free.map(y=>`<button class="ychip ${sel===y?"sel":""}" data-y="${y}">${y}</button>`).join(""):`<span class="small" style="align-self:center">Všechno je na místě.</span>`;
+  if(!done){setBar(`<button class="btn wide" id="chk" ${place.includes(null)?"disabled":""}>Zkontrolovat</button>`);$("#chk").onclick=check}
+  bind();
+ };
+ const put=(y,slot)=>{const from=place.indexOf(y);if(from>-1)place[from]=null;if(slot!=null){const old=place[slot];place[slot]=y;if(old!=null&&from>-1)place[from]=old}sel=null;draw()};
+ const bind=()=>{
+  if(done)return;
+  app.querySelectorAll(".ychip").forEach(ch=>{
+   ch.onpointerdown=e=>{
+    e.preventDefault();const y=ch.dataset.y,sx=e.clientX,sy=e.clientY;let gh=null,hot=null;
+    const mv=ev=>{
+     if(!gh&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>6){gh=ch.cloneNode(true);gh.classList.add("ghost");document.body.appendChild(gh);ch.classList.add("dragging")}
+     if(gh){gh.style.left=ev.clientX+"px";gh.style.top=ev.clientY+"px";const t=document.elementFromPoint(ev.clientX,ev.clientY);const d=t&&t.closest(".drop");if(hot&&hot!==d)hot.classList.remove("hot");if(d){d.classList.add("hot");hot=d}else hot=null}
+    };
+    const up=ev=>{
+     removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);
+     if(gh){gh.remove();const t=document.elementFromPoint(ev.clientX,ev.clientY);const d=t&&t.closest(".drop"),p=t&&t.closest(".pool");if(d)put(y,+d.dataset.slot);else if(p)put(y,null);else draw()}
+     else{if(ch.dataset.from!=null)put(y,null);else{sel=sel===y?null:y;draw()}}
+    };
+    addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up);
+   };
+  });
+  app.querySelectorAll(".drop").forEach(d=>d.onclick=e=>{if(sel!=null&&!e.target.closest(".ychip"))put(sel,+d.dataset.slot)});
+ };
+ const check=()=>{done=true;draw();const n=s.items.filter((it,j)=>place[j]===it.y).length,all=n===s.items.length;result(all,all?"Všechno sedí.":`Správně ${n} z ${s.items.length}. Opravené údaje vidíš zeleně u událostí.`,10)};
+ draw();
+}
+
+function result(right,e,xp){
+ if(right){G.combo++;G.score+=10;const bonus=G.combo>=3?5:0;S.xp+=xp+bonus;flyXp(xp+bonus);if(bonus)combo(`Kombo ×${G.combo}`);if(G.combo>=5)award("combo")}
+ else{G.combo=0;G.err++;$("#stage").classList.add("shake")}
+ save();
+ setBar(`<div class="fbt"><b>${right?"Správně!":"Vedle."}</b>${e}</div><button class="btn wide ${right?"":"red"}" id="next">Pokračovat</button>`,right?"ok":"bad");
+ $("#next").onclick=next;
+}
+function flyXp(n){const c=$("#xpc");if(!c)return;c.innerHTML=`<b>${S.xp}</b> XP`;const f=document.createElement("span");f.className="fly";f.textContent="+"+n;c.appendChild(f)}
+function combo(t){const c=document.createElement("div");c.className="combo";c.textContent=t;document.body.appendChild(c);setTimeout(()=>c.remove(),1400)}
+function confetti(){const cols=[R,"#11457e","#ffffff","#ffd400"];for(let i=0;i<60;i++){const d=document.createElement("i");d.className="conf";d.style.left=Math.random()*100+"vw";d.style.background=cols[i%4];d.style.animationDuration=(1.8+Math.random()*1.6)+"s";d.style.animationDelay=Math.random()*.6+"s";d.style.borderRadius=i%3?"2px":"50%";document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}}
+function finish(){
+ const ch=G.ch,nb=[];if(award("c"+ch.id))nb.push(ch.badge.n);if(G.err===0&&award("perfect"))nb.push("Bez chyby");
+ S.xp+=50;const prev=S.done[ch.id];if(!prev||prev.score<G.score)S.done[ch.id]={score:G.score,max:G.max};save();
+ const pct=Math.round(G.score/G.max*100),nxt=CH.find(c=>c.id===ch.id+1);
+ app.innerHTML=`<div class="play fin"><div class="kind">Zastávka ${ch.id} projeta</div><h2>${pct>=80?"Výborná jízda!":pct>=50?"Slušná jízda.":"Chce to ještě jedno kolečko."}</h2>
+  <div class="ticket"><div class="small">Jízdenka · ${ch.n} · ${ch.y}</div><div class="big2">${G.score}/${G.max}</div><div class="small">bodů · +50 XP za dokončení</div></div>
+  ${nb.length?`<p><b>Nový odznak:</b> ${nb.join(", ")}</p>`:""}
+  <p class="small">Do sbírky přibyl artefakt: ${ch.art}.${nxt?`<br>Odemkla se další zastávka: ${nxt.n}.`:"<br>Projela jsi celou linku. Klobouk dolů."}</p></div><div id="abar" class="abar"></div>`;
+ setBar(nxt?`<button class="btn red wide" id="nx">Další zastávka: ${nxt.n}</button><button class="lnk" id="home">Zpět na trasu</button>`:`<button class="btn red wide" id="home">Zpět na trasu</button>`);
+ $("#home").onclick=()=>{G=null;pick=null;home()};
+ if(nxt)$("#nx").onclick=()=>start(nxt);
+ if(pct>=50)confetti();
+}
+app.innerHTML=`<p class="small">Načítám trasu…</p>`;
+Promise.all([fetch("content.json").then(r=>{if(!r.ok)throw 0;return r.json()}),window.Sync?Sync.init(S):null]).then(([d,remote])=>{CH=d;if(remote){S=remote;try{localStorage.setItem("stoleti",JSON.stringify(S))}catch(e){}}if(window.Sync&&Sync.needsLogin())return Sync.loginScreen(app,()=>home());home()}).catch(()=>{app.innerHTML=`<p>Obsah se nepodařilo načíst. Zkus stránku obnovit.</p>`});
+
+})();
