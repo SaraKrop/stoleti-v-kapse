@@ -143,3 +143,4 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .login input:focus{outline:none;border-color:var(--blue)}
 .login .msg{background:var(--okbg);border-radius:14px;padding:14px 16px}
 .login .err{background:var(--badbg)}
+[hidden]{display:none!important}

@@ -1,9 +1,9 @@
-/* Přihlášení e-mailovým odkazem a ukládání postupu do Supabase.
+/* Přihlášení kódem z e-mailu (funguje i odkaz) a ukládání postupu do Supabase.
    Hra funguje i offline: postup se drží v prohlížeči a po přihlášení se sloučí se serverem. */
 (() => {
   const cfg = window.STOLETI_CONFIG || {};
   const ok = window.supabase && cfg.url && cfg.key;
-  const sb = ok ? window.supabase.createClient(cfg.url, cfg.key, { auth: { persistSession: true, detectSessionInUrl: true, flowType: "pkce" } }) : null;
+  const sb = ok ? window.supabase.createClient(cfg.url, cfg.key, { auth: { persistSession: true, detectSessionInUrl: true, flowType: "implicit" } }) : null;
   let user = null, timer = null, guest = false;
   try { guest = localStorage.getItem("stoleti_guest") === "1"; } catch (e) {}
 
@@ -51,10 +51,12 @@
     el.innerHTML = `<div class="login">
       <span class="logo">Století v kapse</span>
       <h2>Nastup do tramvaje</h2>
-      <p>Zadej e-mail a pošleme ti odkaz pro přihlášení. Tvůj postup se pak uloží a uvidíš ho na telefonu i na počítači.</p>
+      <p>Zadej e-mail a pošleme ti kód pro přihlášení. Tvůj postup se pak uloží a uvidíš ho na telefonu i na počítači.</p>
       <form id="lf"><input id="em" type="email" autocomplete="email" required placeholder="tvuj@email.cz"></form>
-      <button class="btn red wide" id="ls">Poslat odkaz</button>
+      <button class="btn red wide" id="ls">Poslat kód</button>
       <div id="lm"></div>
+      <form id="cf" hidden><input id="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Kód z e-mailu"></form>
+      <button class="btn wide" id="cb" hidden>Přihlásit</button>
       <button class="lnk" id="lg">Hrát bez přihlášení</button>
     </div>`;
     const send = async e => {
@@ -65,8 +67,21 @@
       const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } });
       b.disabled = false; b.textContent = "Poslat znovu";
       m.innerHTML = error ? `<div class="msg err">Odkaz se nepodařilo poslat: ${esc(error.message)}</div>`
-                          : `<div class="msg">Hotovo. Otevři e-mail na ${esc(email)} a klikni na odkaz. Může trvat minutu, mrkni i do spamu.</div>`;
+                          : `<div class="msg">Hotovo. V e-mailu na ${esc(email)} najdeš kód, opiš ho sem. Může trvat minutu, mrkni i do spamu.</div>`;
+      if (!error) { el.querySelector("#cf").hidden = false; el.querySelector("#cb").hidden = false; el.querySelector("#cd").focus(); }
     };
+    const verify = async e => {
+      e && e.preventDefault();
+      const email = el.querySelector("#em").value.trim(), token = el.querySelector("#cd").value.replace(/\D/g, ""), m = el.querySelector("#lm"), b = el.querySelector("#cb");
+      if (!email || token.length < 6) return;
+      b.disabled = true; b.textContent = "Ověřuju…";
+      const { error } = await sb.auth.verifyOtp({ email, token, type: "email" });
+      if (error) { b.disabled = false; b.textContent = "Přihlásit"; m.innerHTML = `<div class="msg err">Kód nesedí nebo vypršel. Zkus to znovu, případně si pošli nový.</div>`; return; }
+      try { localStorage.removeItem("stoleti_guest"); } catch (e) {}
+      location.replace(location.pathname);
+    };
+    el.querySelector("#cf").onsubmit = verify;
+    el.querySelector("#cb").onclick = verify;
     el.querySelector("#lf").onsubmit = send;
     el.querySelector("#ls").onclick = send;
     el.querySelector("#lg").onclick = () => { guest = true; try { localStorage.setItem("stoleti_guest", "1"); } catch (e) {} cb(); };
@@ -75,7 +90,6 @@
   async function logout() { if (sb) await sb.auth.signOut(); user = null; guest = false; try { localStorage.removeItem("stoleti_guest"); } catch (e) {} location.reload(); }
   function showLogin() { guest = false; try { localStorage.removeItem("stoleti_guest"); } catch (e) {} loginScreen(document.getElementById("app"), () => window.goHome && window.goHome()); }
 
-  if (sb) sb.auth.onAuthStateChange((ev, session) => { if (ev === "SIGNED_IN" && /[?&]code=/.test(location.search)) { user = session.user; location.replace(location.pathname); } });
 
   window.Sync = { init, push, needsLogin, chip, loginScreen, logout, showLogin };
 })();
