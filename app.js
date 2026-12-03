@@ -94,9 +94,9 @@ function step(){
  const opts=s.o?`<div class="opts">${s.o.map((o,j)=>`<button class="opt" data-v="${j}">${o}</button>`).join("")}</div>`:"";
  let body="";
  if(s.k==="story")body=`<div class="kind">Příběh ${storyN} z ${nStory}</div><div class="story"><div class="pic"><span class="big">${s.big}</span>${ico(s.ic)}</div><div class="txt"><h3>${s.h}</h3>${s.p.map(x=>`<p>${x}</p>`).join("")}<div class="wink">${s.w}</div></div></div>`;
- if(s.k==="order")body=`<div class="kind">Hra · Časová osa</div><div class="q">${s.h}</div><p class="how">Přetáhni údaj na správnou událost. Můžeš i ťuknout na údaj a pak na událost.</p><div class="events" id="evs"></div><div class="pool" id="pool"></div>`;
+ if(s.k==="order")body=`<div class="kind">Hra · Časová osa</div><div class="q">${s.h}</div><p class="how">Ťukni na událost a pak na rok, nebo obráceně. Rok můžeš i přetáhnout.</p><div class="events" id="evs"></div><div class="pool" id="pool"></div>`;
  if(s.k==="tf")body=`<div class="kind">Hra · Pravda, nebo mýtus?</div><div class="q">${s.s}</div><p class="how">Rozhodni, jestli tvrzení platí.</p><div class="tf"><button class="opt" data-v="1"><span>✓</span>Pravda</button><button class="opt" data-v="0"><span>✗</span>Mýtus</button></div>`;
- if(s.k==="who")body=`<div class="kind">Hra · Hádej osobnost</div><div class="q">Kdo to je?</div><p class="how">Všechny indicie popisují <b>jednoho člověka</b>. Čím méně indicií potřebuješ, tím víc XP.</p><div class="dossier"><div class="avatar">?</div><ul class="clues" id="clues"></ul></div>${opts}<div style="text-align:center"><button class="lnk" id="more">Ukázat další indicii</button></div>`;
+ if(s.k==="who")body=`<div class="kind">Hra · Hádej osobnost</div><div class="q">Kdo to je?</div><p class="how">Všechny indicie popisují <b>jednoho člověka</b>. Čím méně indicií potřebuješ, tím víc XP.</p><div class="dossier"><div class="avatar">?</div><div><ul class="clues" id="clues"></ul><button class="clue-more" id="more"></button></div></div>${opts}`;
  if(s.k==="mc"){const bi=G.i-it.findIndex(x=>x.k==="mc")+1;body=`<div class="kind">Boss kvíz · ${bi} z ${count(G.ch,"mc")}</div><div class="q">${s.q}</div><p class="how">Vyber jednu odpověď.</p>${opts}`}
  app.innerHTML=`<div class="play"><div class="ph"><button class="x" id="quit" aria-label="Zpět na trasu">×</button><div class="bar"><i id="pb" style="width:${prev}%"></i></div><span class="chip cmb" id="cmb" hidden></span><span class="chip" id="xpc"><b>${S.xp}</b> XP</span></div><div class="stage" id="stage">${body}<div id="fb"></div></div></div><div id="abar" class="abar"></div>`;
  updCombo(false);
@@ -111,7 +111,7 @@ const next=()=>{G.i++;step()};
 
 function choice(s){
  G.max+=10;let shown=1;
- const drawClues=()=>{if(s.k!=="who")return;$("#clues").innerHTML=s.c.slice(0,shown).map((c,j)=>`<li><small>${j+1}.</small>${c}</li>`).join("");const m=$("#more");if(m)m.hidden=shown>=s.c.length};
+ const drawClues=()=>{if(s.k!=="who")return;$("#clues").innerHTML=s.c.slice(0,shown).map((c,j)=>`<li><small>${j+1}.</small>${c}</li>`).join("");const m=$("#more");if(m){m.hidden=shown>=s.c.length;m.innerHTML=`<span>＋ Ukázat další indicii</span><small>odpověď pak za ${[20,15,10][Math.min(shown,2)]} XP</small>`}};
  drawClues();
  if($("#more"))$("#more").onclick=()=>{shown++;drawClues()};
  const isRight=v=>s.k==="tf"?(v===1)===s.a:v===s.a;
@@ -128,34 +128,45 @@ function choice(s){
 function order(s){
  G.max+=10;
  const years=s.items.map(x=>x.y).sort(()=>Math.random()-.5);
- const place=s.items.map(()=>null);let sel=null,done=false;
+ const place=s.items.map(()=>null);let sel=null,slot=null,done=false;
  const draw=()=>{
-  $("#evs").innerHTML=s.items.map((it,j)=>{const y=place[j];const st=done?(y===it.y?"ok":"bad"):"";return `<div class="ev ${st}"><span>${it.t}${done?(y===it.y?`<small class="fix ok">✓ správně</small>`:`<small class="fix">Správně: <b>${it.y}</b></small>`):""}</span><div class="drop ${y!=null?"filled":""} ${st}" data-slot="${j}">${y!=null?`<button class="ychip" data-y="${y}" data-from="${j}">${y}</button>`:""}</div></div>`}).join("");
+  $("#evs").innerHTML=s.items.map((it,j)=>{const y=place[j];const st=done?(y===it.y?"ok":"bad"):"";return `<div class="ev ${st} ${slot===j?"sel":""}" data-slot="${j}" ${done?"":`role="button" tabindex="0"`}><span>${it.t}${done?(y===it.y?`<small class="fix ok">✓ správně</small>`:`<small class="fix">Správně: <b>${it.y}</b></small>`):""}</span><div class="drop ${y!=null?"filled":""} ${st}">${y!=null?`<button class="ychip" data-y="${y}" data-from="${j}">${y}</button>`:(slot===j?`<span class="pick-hint">vyber rok</span>`:"")}</div></div>`}).join("");
   const free=years.filter(y=>!place.includes(y));
   $("#pool").hidden=done;
-  $("#pool").innerHTML=free.length?free.map(y=>`<button class="ychip ${sel===y?"sel":""}" data-y="${y}">${y}</button>`).join(""):`<span class="small" style="align-self:center">Všechno je na místě.</span>`;
+  $("#pool").innerHTML=free.length?free.map(y=>`<button class="ychip ${sel===y?"sel":""}" data-y="${y}">${y}</button>`).join(""):`<span class="small">Všechno je na místě. Můžeš zkontrolovat.</span>`;
   if(!done){setBar(`<button class="btn wide" id="chk" ${place.includes(null)?"disabled":""}>Zkontrolovat</button>`);$("#chk").onclick=check}
   bind();
  };
- const put=(y,slot)=>{const from=place.indexOf(y);if(from>-1)place[from]=null;if(slot!=null){const old=place[slot];place[slot]=y;if(old!=null&&from>-1)place[from]=old}sel=null;draw()};
+ const put=(y,to)=>{const from=place.indexOf(y);if(from>-1)place[from]=null;if(to!=null){const old=place[to];place[to]=y;if(old!=null&&from>-1)place[from]=old}sel=null;slot=null;draw()};
+ const tapYear=(y,fromSlot)=>{
+  if(fromSlot!=null){ // rok už v řádku
+   if(sel!=null)return put(sel,fromSlot);
+   if(slot!=null&&slot!==fromSlot)return put(y,slot);
+   return put(y,null);
+  }
+  if(slot!=null)return put(y,slot);
+  sel=sel===y?null:y;draw();
+ };
+ const tapRow=j=>{if(sel!=null)return put(sel,j);slot=slot===j?null:j;draw()};
  const bind=()=>{
   if(done)return;
   app.querySelectorAll(".ychip").forEach(ch=>{
    ch.onpointerdown=e=>{
-    e.preventDefault();const y=ch.dataset.y,sx=e.clientX,sy=e.clientY;let gh=null,hot=null;
+    e.preventDefault();e.stopPropagation();const y=ch.dataset.y,sx=e.clientX,sy=e.clientY;let gh=null,hot=null;
     const mv=ev=>{
      if(!gh&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>6){gh=ch.cloneNode(true);gh.classList.add("ghost");document.body.appendChild(gh);ch.classList.add("dragging")}
-     if(gh){gh.style.left=ev.clientX+"px";gh.style.top=ev.clientY+"px";const t=document.elementFromPoint(ev.clientX,ev.clientY);const d=t&&t.closest(".drop");if(hot&&hot!==d)hot.classList.remove("hot");if(d){d.classList.add("hot");hot=d}else hot=null}
+     if(gh){gh.style.left=ev.clientX+"px";gh.style.top=ev.clientY+"px";const t=document.elementFromPoint(ev.clientX,ev.clientY);const d=t&&t.closest(".ev");if(hot&&hot!==d)hot.classList.remove("hot");if(d){d.classList.add("hot");hot=d}else hot=null}
     };
     const up=ev=>{
      removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);
-     if(gh){gh.remove();const t=document.elementFromPoint(ev.clientX,ev.clientY);const d=t&&t.closest(".drop"),p=t&&t.closest(".pool");if(d)put(y,+d.dataset.slot);else if(p)put(y,null);else draw()}
-     else{if(ch.dataset.from!=null)put(y,null);else{sel=sel===y?null:y;draw()}}
+     if(gh){gh.remove();const t=document.elementFromPoint(ev.clientX,ev.clientY);const d=t&&t.closest(".ev"),p=t&&t.closest(".pool");if(d)put(y,+d.dataset.slot);else if(p)put(y,null);else draw()}
+     else tapYear(y,ch.dataset.from!=null?+ch.dataset.from:null);
     };
     addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up);
    };
+   ch.onclick=e=>e.stopPropagation();
   });
-  app.querySelectorAll(".drop").forEach(d=>d.onclick=e=>{if(sel!=null&&!e.target.closest(".ychip"))put(sel,+d.dataset.slot)});
+  app.querySelectorAll(".ev").forEach(r=>{r.onclick=()=>tapRow(+r.dataset.slot);r.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tapRow(+r.dataset.slot)}}});
  };
  const check=()=>{done=true;draw();const n=s.items.filter((it,j)=>place[j]===it.y).length,all=n===s.items.length;result(all,all?"Všechno sedí.":`Správně ${n} z ${s.items.length}. Správné údaje máš napsané u událostí.`,10)};
  draw();

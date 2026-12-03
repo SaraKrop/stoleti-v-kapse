@@ -32,7 +32,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--blue) 60%,#000)}
 .btn.red{background:var(--red);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--red) 60%,#000)}
 .btn.wide{width:100%}
-.btn:disabled{opacity:.35;cursor:default}
+.btn:disabled{background:var(--pan);color:var(--mut);box-shadow:none;cursor:default}
 .lnk{background:none;border:0;color:var(--blue);font-weight:700;padding:10px 0;text-decoration:underline;text-underline-offset:3px}
 .route{list-style:none;margin:0;padding:0}
 .row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;position:relative;animation:rise .4s ease both}
@@ -105,8 +105,12 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .clues li{background:var(--bg);border-radius:10px;padding:9px 12px;font-weight:600;animation:rise .35s ease both}
 .clues li small{color:var(--red);font-weight:800;margin-right:6px}
 .events{display:grid;gap:10px;margin-bottom:18px}
-.ev{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px;align-items:center;background:var(--pan);border-radius:14px;padding:8px 8px 8px 14px;font-weight:600}
+.ev{cursor:pointer;border:2px solid transparent;transition:border-color .15s,background .15s;display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:10px;align-items:center;background:var(--pan);border-radius:14px;padding:8px 8px 8px 14px;font-weight:600}
 .drop{height:48px;border:2px dashed var(--mut);border-radius:12px;display:grid;place-items:center;transition:background .15s,border-color .15s,transform .15s}
+.ev.sel{border-color:var(--red)}
+.ev.hot{border-color:var(--red)}
+.pick-hint{font-size:13px;font-weight:700;color:var(--red)}
+.ev.sel .drop{border-color:var(--red);border-style:solid}
 .drop.hot{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent);transform:scale(1.05)}
 .drop.filled{border-style:solid;border-color:var(--blue);background:var(--bg)}
 .drop.ok{border-color:var(--ok);background:var(--okbg)}
@@ -114,11 +118,11 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .ev small.fix{display:block;margin-top:3px;font-size:14px;font-weight:700;color:var(--red)}
 .ev small.fix.ok{color:var(--ok)}
 .ev.bad{background:var(--badbg)}.ev.ok{background:var(--okbg)}
-.pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:56px;padding:12px;border-radius:14px;background:var(--pan)}
+.pool{position:sticky;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:6;box-shadow:0 -6px 16px -8px rgba(0,0,0,.25);border:1px solid var(--line);align-items:center;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:56px;padding:12px;border-radius:14px;background:var(--pan)}
 .ychip{touch-action:none;user-select:none;-webkit-user-select:none;background:var(--blue);color:var(--onb);border:0;border-radius:10px;padding:0 16px;height:44px;font-weight:900;font-size:18px;font-stretch:115%;box-shadow:0 3px 0 color-mix(in srgb,var(--blue) 60%,#000);cursor:grab;animation:pop .3s ease both}
 .ychip.sel{background:var(--red);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 30%,transparent)}
 .ychip.dragging{opacity:.3}
-.drop .ychip{width:calc(100% - 8px);height:38px;box-shadow:none}
+.drop .ychip{width:calc(100% - 8px);height:38px;box-shadow:none;padding:0 6px;font-size:16px;font-stretch:100%;letter-spacing:-.01em}
 .ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-60%) rotate(-4deg) scale(1.1);box-shadow:0 10px 24px rgba(0,0,0,.25)}
 .abar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom,0px))}
 .abin{max-width:640px;margin:0 auto;display:grid;gap:4px;min-height:52px;align-content:center}
@@ -179,3 +183,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
  .story{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
  .story .pic{min-height:100%;align-items:flex-end}
 }
+
+.clue-more{margin-top:8px;width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:none;border:2px dashed var(--blue);color:var(--blue);border-radius:10px;padding:9px 12px;font-weight:800;text-align:left}
+.clue-more small{font-weight:700;color:var(--mut);font-size:13px}
+.clue-more:active{transform:translateY(1px)}
