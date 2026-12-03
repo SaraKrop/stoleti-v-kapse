@@ -85,7 +85,8 @@ function home(){
 }
 
 function start(ch){G={ch,i:0,score:0,max:0,combo:0,err:0};tickStreak();save();step()}
-function setBar(html,cls){const b=$("#abar");b.className="abar "+(cls||"");b.innerHTML=html?`<div class="abin">${html}</div>`:""}
+function setBar(html){const b=$("#abar");b.className="abar";b.innerHTML=`<div class="abin">${html||""}</div>`}
+function updCombo(pop){const c=$("#cmb");if(!c)return;const on=G&&G.combo>=3;c.hidden=!on;if(on){c.textContent=`⚡ ${G.combo}× v řadě`;if(pop){c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop")}}}
 function step(){
  const it=G.ch.items,s=it[G.i];if(!s)return finish();
  const pr=Math.round(G.i/it.length*100),prev=G.i?Math.round((G.i-1)/it.length*100):0;
@@ -97,12 +98,13 @@ function step(){
  if(s.k==="tf")body=`<div class="kind">Hra · Pravda, nebo mýtus?</div><div class="q">${s.s}</div><p class="how">Rozhodni, jestli tvrzení platí.</p><div class="tf"><button class="opt" data-v="1"><span>✓</span>Pravda</button><button class="opt" data-v="0"><span>✗</span>Mýtus</button></div>`;
  if(s.k==="who")body=`<div class="kind">Hra · Hádej osobnost</div><div class="q">Kdo to je?</div><p class="how">Všechny indicie popisují <b>jednoho člověka</b>. Čím méně indicií potřebuješ, tím víc XP.</p><div class="dossier"><div class="avatar">?</div><ul class="clues" id="clues"></ul></div>${opts}<div style="text-align:center"><button class="lnk" id="more">Ukázat další indicii</button></div>`;
  if(s.k==="mc"){const bi=G.i-it.findIndex(x=>x.k==="mc")+1;body=`<div class="kind">Boss kvíz · ${bi} z ${count(G.ch,"mc")}</div><div class="q">${s.q}</div><p class="how">Vyber jednu odpověď.</p>${opts}`}
- app.innerHTML=`<div class="play"><div class="ph"><button class="x" id="quit" aria-label="Zpět na trasu">×</button><div class="bar"><i id="pb" style="width:${prev}%"></i></div><span class="chip" id="xpc"><b>${S.xp}</b> XP</span></div><div class="stage" id="stage">${body}</div></div><div id="abar" class="abar hide"></div>`;
+ app.innerHTML=`<div class="play"><div class="ph"><button class="x" id="quit" aria-label="Zpět na trasu">×</button><div class="bar"><i id="pb" style="width:${prev}%"></i></div><span class="chip cmb" id="cmb" hidden></span><span class="chip" id="xpc"><b>${S.xp}</b> XP</span></div><div class="stage" id="stage">${body}<div id="fb"></div></div></div><div id="abar" class="abar"></div>`;
+ updCombo(false);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{const p=$("#pb");if(p)p.style.width=pr+"%"}));
  scrollTo(0,0);
  $("#quit").onclick=()=>{G=null;home()};
  if(s.k==="story"){setBar(`<button class="btn wide" id="next">${storyN===nStory?"Jdeme hrát":"Dál"}</button>`);$("#next").onclick=next}
- if(s.k==="tf"||s.k==="mc"||s.k==="who")choice(s);
+ if(s.k==="tf"||s.k==="mc"||s.k==="who"){setBar(`<div class="hint">Ťukni na odpověď</div>`);choice(s)}
  if(s.k==="order")order(s);
 }
 const next=()=>{G.i++;step()};
@@ -115,8 +117,8 @@ function choice(s){
  const isRight=v=>s.k==="tf"?(v===1)===s.a:v===s.a;
  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
   const v=+b.dataset.v,right=isRight(v);
-  app.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(isRight(+o.dataset.v))o.classList.add("ok")});
-  if(!right)b.classList.add("bad");
+  app.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(isRight(+o.dataset.v))o.classList.add("ok");else if(o!==b)o.classList.add("dim")});
+  b.classList.add("pick");if(!right)b.classList.add("bad","shake");
   const xp=s.k==="who"?[20,15,10][Math.min(shown,3)-1]:10;
   if(s.k==="who"){shown=s.c.length;drawClues();if($("#more"))$("#more").hidden=true}
   result(right,s.e,xp);
@@ -128,8 +130,9 @@ function order(s){
  const years=s.items.map(x=>x.y).sort(()=>Math.random()-.5);
  const place=s.items.map(()=>null);let sel=null,done=false;
  const draw=()=>{
-  $("#evs").innerHTML=s.items.map((it,j)=>{const y=place[j];const st=done?(y===it.y?"ok":"bad"):"";return `<div class="ev"><span>${it.t}</span><div class="drop ${y!=null?"filled":""} ${st}" data-slot="${j}">${y!=null?`<button class="ychip" data-y="${y}" data-from="${j}">${y}</button>`:""}${done&&y!==it.y?`<span class="fix">${it.y}</span>`:""}</div></div>`}).join("");
+  $("#evs").innerHTML=s.items.map((it,j)=>{const y=place[j];const st=done?(y===it.y?"ok":"bad"):"";return `<div class="ev ${st}"><span>${it.t}${done?(y===it.y?`<small class="fix ok">✓ správně</small>`:`<small class="fix">Správně: <b>${it.y}</b></small>`):""}</span><div class="drop ${y!=null?"filled":""} ${st}" data-slot="${j}">${y!=null?`<button class="ychip" data-y="${y}" data-from="${j}">${y}</button>`:""}</div></div>`}).join("");
   const free=years.filter(y=>!place.includes(y));
+  $("#pool").hidden=done;
   $("#pool").innerHTML=free.length?free.map(y=>`<button class="ychip ${sel===y?"sel":""}" data-y="${y}">${y}</button>`).join(""):`<span class="small" style="align-self:center">Všechno je na místě.</span>`;
   if(!done){setBar(`<button class="btn wide" id="chk" ${place.includes(null)?"disabled":""}>Zkontrolovat</button>`);$("#chk").onclick=check}
   bind();
@@ -154,19 +157,22 @@ function order(s){
   });
   app.querySelectorAll(".drop").forEach(d=>d.onclick=e=>{if(sel!=null&&!e.target.closest(".ychip"))put(sel,+d.dataset.slot)});
  };
- const check=()=>{done=true;draw();const n=s.items.filter((it,j)=>place[j]===it.y).length,all=n===s.items.length;result(all,all?"Všechno sedí.":`Správně ${n} z ${s.items.length}. Opravené údaje vidíš zeleně u událostí.`,10)};
+ const check=()=>{done=true;draw();const n=s.items.filter((it,j)=>place[j]===it.y).length,all=n===s.items.length;result(all,all?"Všechno sedí.":`Správně ${n} z ${s.items.length}. Správné údaje máš napsané u událostí.`,10)};
  draw();
 }
 
 function result(right,e,xp){
- if(right){G.combo++;G.score+=10;const bonus=G.combo>=3?5:0;S.xp+=xp+bonus;flyXp(xp+bonus);if(bonus)combo(`Kombo ×${G.combo}`);if(G.combo>=5)award("combo")}
- else{G.combo=0;G.err++;$("#stage").classList.add("shake")}
- save();
- setBar(`<div class="fbt"><b>${right?"Správně!":"Vedle."}</b>${e}</div><button class="btn wide ${right?"":"red"}" id="next">Pokračovat</button>`,right?"ok":"bad");
+ let bonus=0;
+ if(right){G.combo++;G.score+=10;bonus=G.combo>=3?5:0;S.xp+=xp+bonus;flyXp(xp+bonus);if(G.combo>=5)award("combo")}
+ else{G.combo=0;G.err++}
+ updCombo(right);save();
+ const gain=right?`<span class="gain">+${xp} XP${bonus?` · kombo +${bonus}`:""}</span>`:"";
+ $("#fb").innerHTML=`<div class="fb ${right?"ok":"bad"}" role="status"><span class="fi" aria-hidden="true">${right?"✓":"✗"}</span><div><div class="fh"><b>${right?"Správně!":"Vedle."}</b>${gain}</div><p>${e}</p></div></div>`;
+ setBar(`<button class="btn wide ${right?"ok":"red"}" id="next">Pokračovat</button>`);
  $("#next").onclick=next;
+ requestAnimationFrame(()=>{const f=$("#fb .fb");if(f)f.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
 }
 function flyXp(n){const c=$("#xpc");if(!c)return;c.innerHTML=`<b>${S.xp}</b> XP`;const f=document.createElement("span");f.className="fly";f.textContent="+"+n;c.appendChild(f)}
-function combo(t){const c=document.createElement("div");c.className="combo";c.textContent=t;document.body.appendChild(c);setTimeout(()=>c.remove(),1400)}
 function confetti(){const cols=[R,"#11457e","#ffffff","#ffd400"];for(let i=0;i<60;i++){const d=document.createElement("i");d.className="conf";d.style.left=Math.random()*100+"vw";d.style.background=cols[i%4];d.style.animationDuration=(1.8+Math.random()*1.6)+"s";d.style.animationDelay=Math.random()*.6+"s";d.style.borderRadius=i%3?"2px":"50%";document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}}
 function finish(){
  const ch=G.ch,nb=[];if(award("c"+ch.id))nb.push(ch.badge.n);if(G.err===0&&award("perfect"))nb.push("Bez chyby");
