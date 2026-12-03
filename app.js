@@ -1,7 +1,7 @@
 /* Hra: Století v kapse */
 (()=>{
 const R='#d7141a';
-const VERSION='1.13'; // při vydání zvýšit spolu s V v sw.js
+const VERSION='1.14'; // při vydání zvýšit spolu s V v sw.js
 const ICON={
  flag:`<rect x="10" y="8" width="5" height="66" fill="currentColor"/><path d="M15 12h54v36H15z" fill="#fff"/><path d="M15 30h54v18H15z" fill="${R}"/><path d="M15 12l27 18-27 18z" fill="#11457e" stroke="#fff" stroke-width="2"/>`,
  hat:`<ellipse cx="40" cy="58" rx="32" ry="8" fill="currentColor"/><path d="M22 58c0-26 6-38 18-38s18 12 18 38z" fill="currentColor"/><rect x="22" y="46" width="36" height="6" fill="${R}"/>`,
@@ -34,9 +34,17 @@ const ICON={
  castle:`<path d="M8 72V34h10v8h8v-8h10v8h8v-8h10v8h8v-8h10v38z" fill="currentColor"/><rect x="34" y="12" width="12" height="22" fill="currentColor"/><path d="M46 12h14l-4 5 4 5H46z" fill="${R}"/><rect x="34" y="52" width="12" height="20" fill="${R}"/>`,
  wave:`<path d="M4 44c10-10 18-10 26 0s18 10 26 0 16-10 20-4v36H4z" fill="currentColor"/><path d="M4 30c10-10 18-10 26 0s18 10 26 0 16-10 20-4" stroke="${R}" stroke-width="5" fill="none"/>`,
  shield:`<path d="M40 6l28 10v22c0 18-12 30-28 36C24 68 12 56 12 38V16z" fill="currentColor"/><path d="M40 22l5 10h11l-9 7 4 11-11-7-11 7 4-11-9-7h11z" fill="${R}"/>`,
- stars:`<circle cx="40" cy="40" r="32" fill="currentColor"/>${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<circle cx="${(40+21*Math.cos(a)).toFixed(1)}" cy="${(40+21*Math.sin(a)).toFixed(1)}" r="3.5" fill="#ffd400"/>`}).join('')}`
+ stars:`<circle cx="40" cy="40" r="32" fill="currentColor"/>${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<circle cx="${(40+21*Math.cos(a)).toFixed(1)}" cy="${(40+21*Math.sin(a)).toFixed(1)}" r="3.5" fill="#ffd400"/>`}).join('')}`,
+ parachute:`<path d="M8 34C8 12 72 12 72 34c-5-4-11-4-16 0-5-4-11-4-16 0-5-4-11-4-16 0-5-4-11-4-16 0z" fill="currentColor"/><g stroke="currentColor" stroke-width="2.2" fill="none"><path d="M8 34l29 26M24 34l14 26M56 34L42 60M72 34L43 60"/></g><circle cx="40" cy="60" r="5" fill="${R}"/><rect x="36" y="64" width="8" height="12" rx="3" fill="${R}"/>`,
+ key:`<circle cx="26" cy="40" r="14" fill="none" stroke="currentColor" stroke-width="8"/><rect x="38" y="36" width="36" height="8" rx="2" fill="currentColor"/><rect x="58" y="42" width="6" height="12" rx="1" fill="currentColor"/><rect x="67" y="42" width="6" height="8" rx="1" fill="currentColor"/><circle cx="26" cy="40" r="4" fill="${R}"/>`,
+ star:`<path d="${(()=>{let d="";for(let i=0;i<10;i++){const r=i%2?14:32,a=-Math.PI/2+i*Math.PI/5;d+=(i?"L":"M")+(40+r*Math.cos(a)).toFixed(1)+" "+(42+r*Math.sin(a)).toFixed(1)}return d+"Z"})()}" fill="${R}" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>`,
+ check:`<path d="M16 42l16 16 32-34" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`,
+ bolt:`<path d="M47 4L16 46h21l-6 30 33-44H42z" fill="#ffd400" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>`,
+ flame:`<path d="M40 4c4 14 22 22 22 42a22 22 0 0 1-44 0c0-10 6-16 10-22 1 8 4 12 8 13-2-12 0-24 4-33z" fill="#ffb300"/><path d="M40 40c2 7 10 10 10 19a10 10 0 0 1-20 0c0-6 6-10 10-19z" fill="${R}"/>`
 };
 const ico=k=>`<svg viewBox="0 0 80 80" aria-hidden="true">${ICON[k]||ICON.flag}</svg>`;
+const BIC={1:"flag",2:"bunker",3:"parachute",4:"fist",5:"star",6:"sign",7:"house",8:"key",9:"coin",10:"stars",perfect:"check",combo:"bolt",streak:"flame"};
+const medal=(k,got,sp)=>`<svg class="mdl ${got?"got":""} ${sp?"sp":""}" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="39" class="m1"/><circle cx="40" cy="40" r="31" class="m2"/><g class="mi" transform="translate(19 19) scale(.525)">${ICON[BIC[k]]||""}</g></svg>`;
 const SPECIAL=[{id:"perfect",i:"✓",n:"Bez chyby",d:"Kapitola bez jediné chyby"},{id:"combo",i:"×5",n:"Kombo ×5",d:"Pět správně za sebou"},{id:"streak",i:"3",n:"Tři dny v kuse",d:"Hraj tři dny po sobě"}];
 const $=s=>document.querySelector(s);
 const today=()=>new Date().toISOString().slice(0,10);
@@ -99,8 +107,8 @@ function home(){
    <button class="btn red wide" id="go">${best?`Jet znovu · nejlépe ${best.score}/${best.max}`:"Nastoupit"}</button>
   </div></section>
   <section style="margin-top:28px"><h3>Odznaky <span class="small">${S.badges.length} z ${CH.length+SPECIAL.length}</span></h3>
-   <div class="medals">${CH.map(c=>{const g=S.badges.includes("c"+c.id);return `<div class="medal ${g?"got":""}" title="${c.badge.n}"><span class="bi">${g?c.badge.i:"?"}</span><span>${g?c.badge.n:"Zastávka "+c.id}</span></div>`}).join("")}</div>
-   <div class="badges" style="margin-top:10px">${SPECIAL.map(b=>`<div class="badge ${S.badges.includes(b.id)?"got":""}"><span class="bi">${b.i}</span><span><b>${b.n}</b>${b.d}</span></div>`).join("")}</div></section>
+   <div class="medals">${CH.map(c=>{const g=S.badges.includes("c"+c.id);return `<div class="medal ${g?"got":""}" title="${c.badge.n}">${medal(c.id,g)}<span>${g?c.badge.n:"Zastávka "+c.id}</span></div>`}).join("")}</div>
+   <div class="badges" style="margin-top:10px">${SPECIAL.map(b=>`<div class="badge ${S.badges.includes(b.id)?"got":""}">${medal(b.id,S.badges.includes(b.id),1)}<span><b>${b.n}</b>${b.d}</span></div>`).join("")}</div></section>
  </div>
  <section><h3>Celá trasa 1918 → 2010 <span class="small">${nDone} z ${CH.length}</span></h3><ol class="route">${rows}</ol></section></div>
  <footer class="foot">Století v kapse · verze ${VERSION}</footer>`;
@@ -118,7 +126,7 @@ function step(){
  const opts=s.o?`<div class="opts">${s.o.map((o,j)=>`<button class="opt" data-v="${j}">${o}</button>`).join("")}</div>`:"";
  let body="";
  if(s.k==="story")body=`<div class="kind">Příběh ${storyN} z ${nStory}</div>${timeline(G.ch,s)}<div class="story"><div class="pic"><span class="big">${s.big}</span>${ico(s.ic)}</div><div class="txt"><h3>${s.h}</h3>${s.p.map(x=>`<p>${x}</p>`).join("")}<div class="wink">${s.w}</div></div></div>`;
- if(s.k==="order")body=`<div class="kind">Hra · Časová osa</div><div class="q">${s.h}</div><p class="how">Ťukni na událost a pak na rok, nebo obráceně. Rok můžeš i přetáhnout.</p><div class="events" id="evs"></div><div class="pool" id="pool"></div>`;
+ if(s.k==="order")body=`<div class="kind">Hra · Časová osa</div><div class="q">Co se kdy stalo?</div><p class="how">Roky jsou seřazené od nejstaršího. Ťukni na rok a pak na událost, která k němu patří, nebo obráceně. Událost můžeš i přetáhnout.</p><div class="events" id="evs"></div><div class="pool" id="pool"></div>`;
  if(s.k==="tf")body=`<div class="kind">Hra · Pravda, nebo mýtus?</div><div class="q">${s.s}</div><p class="how">Rozhodni, jestli tvrzení platí.</p><div class="tf"><button class="opt" data-v="1"><span>✓</span>Pravda</button><button class="opt" data-v="0"><span>✗</span>Mýtus</button></div>`;
  if(s.k==="who")body=`<div class="kind">Hra · Hádej osobnost</div><div class="q">Kdo to je?</div><p class="how">Všechny indicie popisují <b>jednoho člověka</b>. Čím méně indicií potřebuješ, tím víc XP.</p><div class="dossier"><div class="avatar">?</div><div><ul class="clues" id="clues"></ul><button class="clue-more" id="more"></button></div></div>${opts}`;
  if(s.k==="mc"){const bi=G.i-it.findIndex(x=>x.k==="mc")+1;body=`<div class="kind">Boss kvíz · ${bi} z ${count(G.ch,"mc")}</div><div class="q">${s.q}</div><p class="how">Vyber jednu odpověď.</p>${opts}`}
@@ -149,56 +157,57 @@ function choice(s){
  });
 }
 
+const ykey=y=>{let m;if(m=y.match(/^(\d{1,2})\/(\d{4})$/))return +m[2]+(+m[1]-.5)/12;if(m=y.match(/^(\d{1,2})\.\s*(\d{1,2})\.$/))return +m[2]*40+ +m[1];return parseFloat(y)};
+const ylab=y=>{const m=y.match(/^(\d{1,2})\/(\d{4})$/);return m?`${MON[+m[1]-1]} ${m[2]}`:y};
 function order(s){
  G.max+=10;
- const years=s.items.map(x=>x.y).sort(()=>Math.random()-.5);
- const place=s.items.map(()=>null);let sel=null,slot=null,done=false;
+ const rows=s.items.map((it,i)=>({...it,i})).sort((a,b)=>ykey(a.y)-ykey(b.y));
+ const evs=s.items.map((_,i)=>i).sort(()=>Math.random()-.5);
+ const place=rows.map(()=>null);let sel=null,slot=null,done=false;
+ const chip=(e,from)=>`<button class="echip ${sel===e&&from==null?"sel":""}" data-e="${e}" ${from!=null?`data-from="${from}"`:""}>${s.items[e].t}</button>`;
  const draw=()=>{
-  $("#evs").innerHTML=s.items.map((it,j)=>{const y=place[j];const st=done?(y===it.y?"ok":"bad"):"";return `<div class="ev ${st} ${slot===j?"sel":""}" data-slot="${j}" ${done?"":`role="button" tabindex="0"`}><span>${it.t}${done?(y===it.y?`<small class="fix ok">✓ správně</small>`:`<small class="fix">Správně: <b>${it.y}</b></small>`):""}</span><div class="drop ${y!=null?"filled":""} ${st}">${y!=null?`<button class="ychip" data-y="${y}" data-from="${j}">${y}</button>`:(slot===j?`<span class="pick-hint">vyber rok</span>`:"")}</div></div>`}).join("");
-  const free=years.filter(y=>!place.includes(y));
+  $("#evs").innerHTML=rows.map((r,j)=>{const e=place[j];const ok=e===r.i;const st=done?(ok?"ok":"bad"):"";
+   return `<div class="ev yrow ${st} ${slot===j?"sel":""}" data-slot="${j}" ${done?"":`role="button" tabindex="0"`}><span class="yb">${ylab(r.y)}</span><div class="drop ${e!=null?"filled":""} ${st}">${e!=null?chip(e,j):(slot===j?`<span class="pick-hint">vyber událost</span>`:"")}${done?(ok?`<small class="fix ok">✓ správně</small>`:`<small class="fix">Správně: <b>${r.t}</b></small>`):""}</div></div>`}).join("");
+  const free=evs.filter(e=>!place.includes(e));
   $("#pool").hidden=done;
-  $("#pool").innerHTML=free.length?free.map(y=>`<button class="ychip ${sel===y?"sel":""}" data-y="${y}">${y}</button>`).join(""):`<span class="small">Všechno je na místě. Můžeš zkontrolovat.</span>`;
+  $("#pool").innerHTML=free.length?free.map(e=>chip(e)).join(""):`<span class="small">Všechno je na místě. Můžeš zkontrolovat.</span>`;
   if(!done){setBar(`<button class="btn wide" id="chk" ${place.includes(null)?"disabled":""}>Zkontrolovat</button>`);$("#chk").onclick=check}
   bind();
  };
- const put=(y,to)=>{const from=place.indexOf(y);if(from>-1)place[from]=null;if(to!=null){const old=place[to];place[to]=y;if(old!=null&&from>-1)place[from]=old}sel=null;slot=null;draw()};
- const tapYear=(y,fromSlot)=>{
-  if(fromSlot!=null){ // rok už v řádku
-   if(sel!=null)return put(sel,fromSlot);
-   if(slot!=null&&slot!==fromSlot)return put(y,slot);
-   return put(y,null);
-  }
-  if(slot!=null)return put(y,slot);
-  sel=sel===y?null:y;draw();
+ const put=(e,to)=>{const from=place.indexOf(e);if(from>-1)place[from]=null;if(to!=null){const old=place[to];place[to]=e;if(old!=null&&from>-1)place[from]=old}sel=null;slot=null;draw()};
+ const tapEv=(e,fromSlot)=>{
+  if(fromSlot!=null){if(sel!=null)return put(sel,fromSlot);if(slot!=null&&slot!==fromSlot)return put(e,slot);return put(e,null)}
+  if(slot!=null)return put(e,slot);
+  sel=sel===e?null:e;draw();
  };
- const tapRow=j=>{if(sel!=null)return put(sel,j);slot=slot===j?null:j;draw()};
+ const tapRow=j=>{if(sel!=null)return put(sel,j);slot=slot===j?null:j;draw();if(slot!=null){const p=$("#pool");const r=p.getBoundingClientRect();if(r.bottom>innerHeight-90)p.scrollIntoView({block:"end",behavior:"smooth"})}};
  const bind=()=>{
   if(done)return;
-  app.querySelectorAll(".ychip").forEach(ch=>{
+  app.querySelectorAll(".echip").forEach(ch=>{
    ch.onpointerdown=e=>{
-    e.preventDefault();e.stopPropagation();const y=ch.dataset.y,sx=e.clientX,sy=e.clientY;let gh=null,hot=null;
+    e.stopPropagation();const id=+ch.dataset.e,sx=e.clientX,sy=e.clientY;let gh=null,hot=null,moved=false;
     const mv=ev=>{
-     if(!gh&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>6){gh=ch.cloneNode(true);gh.classList.add("ghost");document.body.appendChild(gh);ch.classList.add("dragging")}
-     if(gh){gh.style.left=ev.clientX+"px";gh.style.top=ev.clientY+"px";const t=document.elementFromPoint(ev.clientX,ev.clientY);const d=t&&t.closest(".ev");if(hot&&hot!==d)hot.classList.remove("hot");if(d){d.classList.add("hot");hot=d}else hot=null}
+     if(!gh&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>8){moved=true;gh=ch.cloneNode(true);gh.classList.add("ghost");gh.style.width=Math.min(ch.offsetWidth,260)+"px";document.body.appendChild(gh);ch.classList.add("dragging")}
+     if(gh){ev.preventDefault();gh.style.left=ev.clientX+"px";gh.style.top=ev.clientY+"px";const t=document.elementFromPoint(ev.clientX,ev.clientY);const d=t&&t.closest(".ev");if(hot&&hot!==d)hot.classList.remove("hot");if(d){d.classList.add("hot");hot=d}else hot=null}
     };
     const up=ev=>{
      removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);
-     if(gh){gh.remove();const t=document.elementFromPoint(ev.clientX,ev.clientY);const d=t&&t.closest(".ev"),p=t&&t.closest(".pool");if(d)put(y,+d.dataset.slot);else if(p)put(y,null);else draw()}
-     else tapYear(y,ch.dataset.from!=null?+ch.dataset.from:null);
+     if(gh){gh.remove();const t=document.elementFromPoint(ev.clientX,ev.clientY);const d=t&&t.closest(".ev"),p=t&&t.closest(".pool");if(d)put(id,+d.dataset.slot);else if(p)put(id,null);else draw()}
+     else if(ev.type==="pointerup")tapEv(id,ch.dataset.from!=null?+ch.dataset.from:null);
     };
-    addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up);
+    addEventListener("pointermove",mv,{passive:false});addEventListener("pointerup",up);addEventListener("pointercancel",up);
    };
    ch.onclick=e=>e.stopPropagation();
   });
   app.querySelectorAll(".ev").forEach(r=>{r.onclick=()=>tapRow(+r.dataset.slot);r.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tapRow(+r.dataset.slot)}}});
  };
- const check=()=>{done=true;draw();const n=s.items.filter((it,j)=>place[j]===it.y).length,all=n===s.items.length;result(all,all?"Všechno sedí.":`Správně ${n} z ${s.items.length}. Správné údaje máš napsané u událostí.`,10)};
+ const check=()=>{done=true;draw();const n=rows.filter((r,j)=>place[j]===r.i).length,all=n===rows.length;result(all,all?"Všechno sedí.":`Správně ${n} z ${rows.length}. Správné události máš napsané u roků.`,10)};
  draw();
 }
 
 function result(right,e,xp){
  let bonus=0;
- if(right){G.combo++;G.score+=10;bonus=G.combo>=3?5:0;S.xp+=xp+bonus;flyXp(xp+bonus);if(G.combo>=5)award("combo")}
+ if(right){G.combo++;G.score+=10;bonus=G.combo>=3?5:0;S.xp+=xp+bonus;flyXp(xp+bonus);if(G.combo>=5&&award("combo"))G.newCombo=1}
  else{G.combo=0;G.err++}
  updCombo(right);save();
  const gain=right?`<span class="gain">+${xp} XP${bonus?` · kombo +${bonus}`:""}</span>`:"";
@@ -210,12 +219,12 @@ function result(right,e,xp){
 function flyXp(n){const c=$("#xpc");if(!c)return;c.innerHTML=`<b>${S.xp}</b> XP`;const f=document.createElement("span");f.className="fly";f.textContent="+"+n;c.appendChild(f)}
 function confetti(){const cols=[R,"#11457e","#ffffff","#ffd400"];for(let i=0;i<60;i++){const d=document.createElement("i");d.className="conf";d.style.left=Math.random()*100+"vw";d.style.background=cols[i%4];d.style.animationDuration=(1.8+Math.random()*1.6)+"s";d.style.animationDelay=Math.random()*.6+"s";d.style.borderRadius=i%3?"2px":"50%";document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}}
 function finish(){
- const ch=G.ch,nb=[];if(award("c"+ch.id))nb.push(ch.badge.n);if(G.err===0&&award("perfect"))nb.push("Bez chyby");
+ const ch=G.ch,nb=[];if(award("c"+ch.id))nb.push([ch.id,ch.badge.n]);if(G.err===0&&award("perfect"))nb.push(["perfect","Bez chyby"]);if(S.badges.includes("combo")&&G.newCombo)nb.push(["combo","Kombo ×5"]);
  S.xp+=50;const prev=S.done[ch.id];if(!prev||prev.score<G.score)S.done[ch.id]={score:G.score,max:G.max};save();
  const pct=Math.round(G.score/G.max*100),nxt=CH.find(c=>c.id===ch.id+1);
  app.innerHTML=`<div class="play fin"><div class="kind">Zastávka ${ch.id} projeta</div><h2>${pct>=80?"Výborná jízda!":pct>=50?"Slušná jízda.":"Chce to ještě jedno kolečko."}</h2>
   <div class="ticket"><div class="small">Jízdenka · ${ch.n} · ${ch.y}</div><div class="big2">${G.score}/${G.max}</div><div class="small">bodů · +50 XP za dokončení</div></div>
-  ${nb.length?`<p><b>Nový odznak:</b> ${nb.join(", ")}</p>`:""}
+  ${nb.length?`<div class="newb"><div class="small">${nb.length>1?"Nové odznaky":"Nový odznak"}</div><div class="newb-row">${nb.map(([k,n])=>`<div class="newb-i">${medal(k,1,typeof k!=="number")}<b>${n}</b></div>`).join("")}</div></div>`:""}
   <p class="small">Do sbírky přibyl artefakt: ${ch.art}.${nxt?`<br>Odemkla se další zastávka: ${nxt.n}.`:"<br>Projela jsi celou linku. Klobouk dolů."}</p></div><div id="abar" class="abar"></div>`;
  setBar(nxt?`<button class="btn red wide" id="nx">Další zastávka: ${nxt.n}</button><button class="lnk" id="home">Zpět na trasu</button>`:`<button class="btn red wide" id="home">Zpět na trasu</button>`);
  $("#home").onclick=()=>{G=null;pick=null;home()};

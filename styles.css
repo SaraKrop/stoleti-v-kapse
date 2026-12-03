@@ -205,3 +205,38 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 
 .upd{position:fixed;left:0;right:0;margin:0 auto;top:calc(10px + env(safe-area-inset-top,0px));z-index:70;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 24px);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-weight:700;font-size:15px;animation:rise .3s ease both}
 .upd .btn{min-height:40px;padding:0 16px;font-size:15px;box-shadow:none}
+
+/* Časová osa – roky seřazené, přiřazují se události */
+.events .yrow{grid-template-columns:104px minmax(0,1fr);padding:8px;gap:12px;position:relative}
+.yb{width:100%;text-align:center;background:var(--blue);color:var(--onb);font-weight:900;font-stretch:110%;border-radius:10px;padding:8px 8px;font-size:15px;line-height:1.15;align-self:stretch;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.events{position:relative}
+.events .yrow:not(:last-child)::after{content:"";position:absolute;left:59px;bottom:-12px;width:3px;height:14px;background:var(--blue);opacity:.5;z-index:0}
+.yrow .drop{height:auto;min-height:48px;display:grid;align-content:center;justify-items:stretch;padding:4px;text-align:left}
+.yrow .drop .pick-hint{text-align:center}
+.yrow .drop small.fix{padding:2px 6px 0}
+.ev.yrow small.fix{margin-top:2px}
+.echip{touch-action:none;user-select:none;-webkit-user-select:none;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:9px 12px;font-weight:700;font-size:15px;line-height:1.25;text-align:left;cursor:grab;animation:pop .25s ease both;max-width:100%}
+.echip.sel{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.echip.dragging{opacity:.3}
+.drop .echip{width:100%;border-bottom-width:2px;border-color:var(--blue);padding:7px 10px}
+.pool .echip{flex:1 1 220px}
+.yrow .drop.ok .echip{border-color:var(--ok)}.yrow .drop.bad .echip{border-color:var(--red);text-decoration:line-through;text-decoration-thickness:1px;opacity:.75}
+.pool{position:static;box-shadow:none;justify-content:stretch}
+
+/* Odznaky jako medaile */
+.mdl{display:block;width:52px;height:52px}
+.mdl .m1{fill:var(--pan);stroke:var(--line);stroke-width:2;stroke-dasharray:4 3}
+.mdl .m2{fill:none}
+.mdl .mi{color:var(--mut);opacity:.28;filter:grayscale(1)}
+.mdl.got .m1{fill:#d7141a;stroke:none}
+.mdl.got .m2{fill:#11457e;stroke:#fff;stroke-width:1.6;stroke-dasharray:3 3}
+.mdl.got .mi{color:#fff;opacity:1;filter:none}
+.mdl.got.sp .m1{fill:#11457e}.mdl.got.sp .m2{fill:#d7141a}
+.mdl.got{filter:drop-shadow(0 2px 3px rgba(0,0,0,.18));animation:pop .5s ease both}
+.medal .mdl{width:100%;max-width:56px;height:auto;aspect-ratio:1}
+.badge .mdl{flex:none;width:42px;height:42px}
+.newb{margin:18px auto 6px;display:grid;gap:8px;justify-items:center}
+.newb-row{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.newb-i{display:grid;justify-items:center;gap:6px;max-width:120px}
+.newb-i .mdl{width:96px;height:96px;animation:stamp .7s .3s ease both}
+.newb-i b{font-size:15px}
