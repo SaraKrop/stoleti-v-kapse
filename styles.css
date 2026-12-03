@@ -202,3 +202,6 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .tl-mk{position:absolute;top:-26px;width:0;z-index:2;transition:left .9s cubic-bezier(.25,.8,.3,1)}
 .tl-mk svg{position:absolute;left:-17px;top:31px;width:34px;height:19px;color:var(--ink)}
 .tl-lab{position:absolute;top:2px;left:0;transform:translateX(calc(-50% + var(--sh,0px)));transition:transform .9s cubic-bezier(.25,.8,.3,1);white-space:nowrap;background:var(--red);color:#fff;font-weight:800;font-size:13px;padding:3px 9px;border-radius:999px;font-variant-numeric:tabular-nums}
+
+.upd{position:fixed;left:0;right:0;margin:0 auto;top:calc(10px + env(safe-area-inset-top,0px));z-index:70;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 24px);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-weight:700;font-size:15px;animation:rise .3s ease both}
+.upd .btn{min-height:40px;padding:0 16px;font-size:15px;box-shadow:none}
