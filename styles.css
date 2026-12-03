@@ -186,3 +186,4 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .clue-more{margin-top:8px;width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:none;border:2px dashed var(--blue);color:var(--blue);border-radius:10px;padding:9px 12px;font-weight:800;text-align:left}
 .clue-more small{font-weight:700;color:var(--mut);font-size:13px}
 .clue-more:active{transform:translateY(1px)}
+.foot{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--mut)}

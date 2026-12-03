@@ -1,6 +1,7 @@
 /* Hra: Století v kapse */
 (()=>{
 const R='#d7141a';
+const VERSION='1.11',VERSION_DATE='3. 12. 2026'; // při vydání zvýšit spolu s V v sw.js
 const ICON={
  flag:`<rect x="10" y="8" width="5" height="66" fill="currentColor"/><path d="M15 12h54v36H15z" fill="#fff"/><path d="M15 30h54v18H15z" fill="${R}"/><path d="M15 12l27 18-27 18z" fill="#11457e" stroke="#fff" stroke-width="2"/>`,
  hat:`<ellipse cx="40" cy="58" rx="32" ry="8" fill="currentColor"/><path d="M22 58c0-26 6-38 18-38s18 12 18 38z" fill="currentColor"/><rect x="22" y="46" width="36" height="6" fill="${R}"/>`,
@@ -79,7 +80,8 @@ function home(){
    <div class="medals">${CH.map(c=>{const g=S.badges.includes("c"+c.id);return `<div class="medal ${g?"got":""}" title="${c.badge.n}"><span class="bi">${g?c.badge.i:"?"}</span><span>${g?c.badge.n:"Zastávka "+c.id}</span></div>`}).join("")}</div>
    <div class="badges" style="margin-top:10px">${SPECIAL.map(b=>`<div class="badge ${S.badges.includes(b.id)?"got":""}"><span class="bi">${b.i}</span><span><b>${b.n}</b>${b.d}</span></div>`).join("")}</div></section>
  </div>
- <section><h3>Celá trasa 1918 → 2010 <span class="small">${nDone} z ${CH.length}</span></h3><ol class="route">${rows}</ol></section></div>`;
+ <section><h3>Celá trasa 1918 → 2010 <span class="small">${nDone} z ${CH.length}</span></h3><ol class="route">${rows}</ol></section></div>
+ <footer class="foot">Století v kapse · verze ${VERSION} · ${VERSION_DATE}</footer>`;
  $("#go").onclick=()=>start(ch);
  app.querySelectorAll(".rb").forEach(b=>b.onclick=()=>{pick=+b.dataset.c;home();if(innerWidth<820)scrollTo({top:0,behavior:"smooth"})});
 }
