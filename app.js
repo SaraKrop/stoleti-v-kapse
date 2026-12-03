@@ -1,7 +1,7 @@
 /* Hra: Století v kapse */
 (()=>{
 const R='#d7141a';
-const VERSION='1.11',VERSION_DATE='3. 12. 2026'; // při vydání zvýšit spolu s V v sw.js
+const VERSION='1.12',VERSION_DATE='3. 12. 2026'; // při vydání zvýšit spolu s V v sw.js
 const ICON={
  flag:`<rect x="10" y="8" width="5" height="66" fill="currentColor"/><path d="M15 12h54v36H15z" fill="#fff"/><path d="M15 30h54v18H15z" fill="${R}"/><path d="M15 12l27 18-27 18z" fill="#11457e" stroke="#fff" stroke-width="2"/>`,
  hat:`<ellipse cx="40" cy="58" rx="32" ry="8" fill="currentColor"/><path d="M22 58c0-26 6-38 18-38s18 12 18 38z" fill="currentColor"/><rect x="22" y="46" width="36" height="6" fill="${R}"/>`,
@@ -56,6 +56,28 @@ function tramScene(){return `<svg viewBox="0 0 400 120" preserveAspectRatio="xMi
  <line x1="0" y1="30" x2="400" y2="30" stroke="currentColor" stroke-width="1.5" opacity=".5"/><rect x="0" y="104" width="400" height="4" fill="currentColor" opacity=".5"/>
  <g class="tramg"><g transform="translate(150 50)"><line x1="40" y1="-20" x2="30" y2="6" stroke="currentColor" stroke-width="2"/><rect x="0" y="6" width="110" height="44" rx="10" fill="${R}"/><rect x="0" y="30" width="110" height="7" fill="#f4efe2"/><g fill="#f4efe2">${[10,34,58,82].map(x=>`<rect x="${x}" y="12" width="18" height="13" rx="2"/>`).join("")}</g><circle cx="24" cy="52" r="6" fill="#0c1424"/><circle cx="86" cy="52" r="6" fill="#0c1424"/></g></g></svg>`}
 const count=(c,k)=>c.items.filter(x=>x.k===k).length;
+const MON=["leden","únor","březen","duben","květen","červen","červenec","srpen","září","říjen","listopad","prosinec"];
+const MON2=["led","úno","bře","dub","kvě","čvn","čvc","srp","zář","říj","lis","pro"];
+const dval=d=>{const [y,m,dd]=d.split("-").map(Number);return y+((m||1)-1+((dd||1)-1)/31)/12};
+const MONG=["ledna","února","března","dubna","května","června","července","srpna","září","října","listopadu","prosince"];
+const dlab=it=>{if(it.l)return it.l;const [y,m,dd]=it.d.split("-").map(Number);return dd?`${dd}. ${MONG[m-1]} ${y}`:m?`${MON[m-1]} ${y}`:`${y}`};
+function timeline(ch,cur){
+ const st=ch.items.filter(x=>x.k==="story"&&x.d);if(!st.length)return "";
+ const vs=st.map(x=>dval(x.d));let lo=Math.min(...vs),hi=Math.max(...vs);
+ const span0=hi-lo,pad=Math.max(span0*.08,.08);lo-=pad;hi+=pad;const span=hi-lo;
+ const pos=v=>((v-lo)/span*100).toFixed(2);
+ let ticks="";
+ if(span<=2){const step=Math.max(1,Math.ceil(span*12/7));for(let t=Math.ceil(lo*12);t<=hi*12;t++){const y=Math.floor(t/12),m=t-y*12;const big=m===0;if(t%step&&!big)continue;ticks+=`<span class="tk ${big?"big":""}" style="left:${pos(t/12)}%"><i></i><b>${big?y:MON2[m]}</b></span>`}}
+ else{const step=span<=8?1:span<=16?2:5;for(let y=Math.ceil(lo);y<=hi;y++){const lab=y%step===0;ticks+=`<span class="tk ${lab?"big":""}" style="left:${pos(y)}%"><i></i>${lab?`<b>${y}</b>`:""}</span>`}}
+ const ci=st.indexOf(cur),p=pos(dval(cur.d));
+ const dots=st.map((x,j)=>`<span class="dot ${j<ci?"past":j===ci?"now":""}" style="left:${pos(dval(x.d))}%"></span>`).join("");
+ const from=G.tl!=null?G.tl:pos(dval(st[0].d)-span*.06);G.tl=p;
+ return `<div class="tline" role="img" aria-label="Časová osa: ${dlab(cur)}" data-to="${p}">
+  <div class="tl-track">${ticks}<span class="tl-line"></span>${dots}
+   <span class="tl-mk" style="left:${from}%"><span class="tl-lab">${dlab(cur)}</span><svg viewBox="0 0 40 22" aria-hidden="true"><line x1="22" y1="0" x2="18" y2="5" stroke="currentColor" stroke-width="1.6"/><rect x="2" y="5" width="36" height="13" rx="4" fill="${R}"/><rect x="2" y="12" width="36" height="2.4" fill="#f4efe2"/><g fill="#f4efe2"><rect x="6" y="7.5" width="6" height="3.5" rx="1"/><rect x="14" y="7.5" width="6" height="3.5" rx="1"/><rect x="22" y="7.5" width="6" height="3.5" rx="1"/><rect x="30" y="7.5" width="5" height="3.5" rx="1"/></g><circle cx="11" cy="19" r="2.4" fill="#0c1424"/><circle cx="29" cy="19" r="2.4" fill="#0c1424"/></svg></span>
+  </div></div>`;
+}
+
 
 window.goHome=()=>home();
 function home(){
@@ -86,7 +108,7 @@ function home(){
  app.querySelectorAll(".rb").forEach(b=>b.onclick=()=>{pick=+b.dataset.c;home();if(innerWidth<820)scrollTo({top:0,behavior:"smooth"})});
 }
 
-function start(ch){G={ch,i:0,score:0,max:0,combo:0,err:0};tickStreak();save();step()}
+function start(ch){G={ch,i:0,score:0,max:0,combo:0,err:0,tl:null};tickStreak();save();step()}
 function setBar(html){const b=$("#abar");b.className="abar";b.innerHTML=`<div class="abin">${html||""}</div>`}
 function updCombo(pop){const c=$("#cmb");if(!c)return;const on=G&&G.combo>=3;c.hidden=!on;if(on){c.textContent=`⚡ ${G.combo}× v řadě`;if(pop){c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop")}}}
 function step(){
@@ -95,14 +117,14 @@ function step(){
  const nStory=count(G.ch,"story"),storyN=it.slice(0,G.i+1).filter(x=>x.k==="story").length;
  const opts=s.o?`<div class="opts">${s.o.map((o,j)=>`<button class="opt" data-v="${j}">${o}</button>`).join("")}</div>`:"";
  let body="";
- if(s.k==="story")body=`<div class="kind">Příběh ${storyN} z ${nStory}</div><div class="story"><div class="pic"><span class="big">${s.big}</span>${ico(s.ic)}</div><div class="txt"><h3>${s.h}</h3>${s.p.map(x=>`<p>${x}</p>`).join("")}<div class="wink">${s.w}</div></div></div>`;
+ if(s.k==="story")body=`<div class="kind">Příběh ${storyN} z ${nStory}</div>${timeline(G.ch,s)}<div class="story"><div class="pic"><span class="big">${s.big}</span>${ico(s.ic)}</div><div class="txt"><h3>${s.h}</h3>${s.p.map(x=>`<p>${x}</p>`).join("")}<div class="wink">${s.w}</div></div></div>`;
  if(s.k==="order")body=`<div class="kind">Hra · Časová osa</div><div class="q">${s.h}</div><p class="how">Ťukni na událost a pak na rok, nebo obráceně. Rok můžeš i přetáhnout.</p><div class="events" id="evs"></div><div class="pool" id="pool"></div>`;
  if(s.k==="tf")body=`<div class="kind">Hra · Pravda, nebo mýtus?</div><div class="q">${s.s}</div><p class="how">Rozhodni, jestli tvrzení platí.</p><div class="tf"><button class="opt" data-v="1"><span>✓</span>Pravda</button><button class="opt" data-v="0"><span>✗</span>Mýtus</button></div>`;
  if(s.k==="who")body=`<div class="kind">Hra · Hádej osobnost</div><div class="q">Kdo to je?</div><p class="how">Všechny indicie popisují <b>jednoho člověka</b>. Čím méně indicií potřebuješ, tím víc XP.</p><div class="dossier"><div class="avatar">?</div><div><ul class="clues" id="clues"></ul><button class="clue-more" id="more"></button></div></div>${opts}`;
  if(s.k==="mc"){const bi=G.i-it.findIndex(x=>x.k==="mc")+1;body=`<div class="kind">Boss kvíz · ${bi} z ${count(G.ch,"mc")}</div><div class="q">${s.q}</div><p class="how">Vyber jednu odpověď.</p>${opts}`}
  app.innerHTML=`<div class="play"><div class="ph"><button class="x" id="quit" aria-label="Zpět na trasu">×</button><div class="bar"><i id="pb" style="width:${prev}%"></i></div><span class="chip cmb" id="cmb" hidden></span><span class="chip" id="xpc"><b>${S.xp}</b> XP</span></div><div class="stage" id="stage">${body}<div id="fb"></div></div></div><div id="abar" class="abar"></div>`;
  updCombo(false);
- requestAnimationFrame(()=>requestAnimationFrame(()=>{const p=$("#pb");if(p)p.style.width=pr+"%"}));
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{const p=$("#pb");if(p)p.style.width=pr+"%";const t=$(".tline");if(t){const mk=t.querySelector(".tl-mk"),lab=t.querySelector(".tl-lab"),W=t.querySelector(".tl-track").offsetWidth,x=+t.dataset.to/100*W,h=lab.offsetWidth/2,m=6;lab.style.setProperty("--sh",(x-h< -m?(h-x-m):x+h>W+m?(W+m-x-h):0)+"px");mk.style.left=t.dataset.to+"%"}}));
  scrollTo(0,0);
  $("#quit").onclick=()=>{G=null;home()};
  if(s.k==="story"){setBar(`<button class="btn wide" id="next">${storyN===nStory?"Jdeme hrát":"Dál"}</button>`);$("#next").onclick=next}
