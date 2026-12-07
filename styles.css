@@ -241,3 +241,56 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .newb-i .mdl{width:96px;height:96px;animation:stamp .7s .3s ease both}
 .newb-i b{font-size:15px}
 .sub{margin:-8px 0 14px;font-size:14px;font-weight:600;color:var(--mut)}
+
+/* Co bylo dřív */
+.opts.duo .opt{min-height:84px;font-size:17px;display:grid;align-content:center;gap:4px}
+.opt .dt{display:block;font-size:14px;font-weight:800;color:var(--mut)}
+.opt.ok .dt{color:var(--ok)}
+
+/* Seřaď události */
+.seq{display:grid;gap:10px}
+.scard{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;text-align:left;background:var(--bg);border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:10px 14px 10px 10px;font-weight:700;min-height:60px;transition:border-color .15s}
+.scard .sn{width:36px;height:36px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-weight:900;font-size:17px;color:var(--onb)}
+.scard.on{border-color:var(--blue)}
+.scard.on .sn{background:var(--blue);border:0;animation:pop .25s ease}
+.scard.ok{border-color:var(--ok);background:var(--okbg)}.scard.ok .sn{background:var(--ok);color:var(--onok)}
+.scard.bad{border-color:var(--red);background:var(--badbg)}.scard.bad .sn{background:var(--red);color:var(--onred)}
+.scard .dt{display:block;margin-top:2px;font-size:14px;font-weight:700;color:var(--mut)}
+.scard:disabled{cursor:default}
+
+/* Spoj dvojice */
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pcol{display:grid;gap:10px;align-content:start}
+.pcard{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:center;text-align:left;background:var(--bg);border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:9px 10px;font-weight:700;font-size:15px;line-height:1.25;min-height:64px}
+.pcard.r{font-weight:600}
+.pcard .pb{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:900;font-size:14px;background:var(--pan);color:var(--mut)}
+.pcard.on{border-color:var(--blue)}.pcard.on .pb{background:var(--blue);color:var(--onb)}
+.pcard.sel{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.pcard.ok{border-color:var(--ok);background:var(--okbg)}.pcard.ok .pb{background:var(--ok);color:var(--onok)}
+.pcard.bad{border-color:var(--red);background:var(--badbg)}.pcard.bad .pb{background:var(--red);color:var(--onred)}
+.pcard small.fix{display:block;margin-top:3px;font-size:13px;color:var(--red);font-weight:700}
+.pcard:disabled{cursor:default}
+
+/* Mapa */
+.mapbox{background:var(--pan);border-radius:18px;padding:10px}
+.map{display:block;width:100%;height:auto}
+.mbg{fill:color-mix(in srgb,var(--mut) 12%,transparent);stroke:color-mix(in srgb,var(--mut) 30%,transparent);stroke-width:.6}
+.mreg{fill:var(--bg);stroke:var(--blue);stroke-width:1.2;cursor:pointer;transition:fill .15s}
+.mreg:hover{fill:color-mix(in srgb,var(--blue) 18%,var(--bg))}
+.mreg[data-r=tesin]{stroke-width:3}
+.mreg.off{cursor:default}
+.mreg.ok{fill:var(--ok)}
+.mreg.bad{fill:var(--red)}
+.mcity circle{fill:var(--ink)}
+.mcity text{font-size:9px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:2.5px}
+.mlab{font-size:11px;font-weight:900;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:3.5px}
+
+/* Opravna */
+.opr{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--pan);border-radius:18px;padding:14px 16px;border-left:5px solid var(--red)}
+.opr b{display:block;font-size:17px}
+.opr .btn{min-height:44px;padding:0 18px;font-size:15px}
+.opr.wait{border-left-color:var(--line)}
+.chip.rv{background:var(--red);color:var(--onred);font-size:12px;padding:5px 10px}
+.mhit{fill:transparent;cursor:pointer}
+.mapbox{margin:0 calc(-1 * min(12px,3vw));padding:6px}
+@media(max-width:600px){.mapbox{border-radius:12px}}

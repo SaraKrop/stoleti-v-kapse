@@ -20,7 +20,21 @@
  {"k":"mc","q":"Proč se Československo vyhnulo hyperinflaci?","o":["Mělo hodně zlata","Rašín včas odloučil měnu","Půjčila mu Amerika","Zakázalo dovoz"],"a":1,"e":"Měnová odluka 1919 a přísná rozpočtová politika."},
  {"k":"mc","q":"Který kraj zasáhla krize 1929 nejvíc?","o":["Jižní Morava","Praha","Průmyslové pohraničí","Podkarpatská Rus"],"a":2,"e":"Pohraničí s německou většinou a exportním průmyslem."},
  {"k":"mc","q":"Jak se k novému státu přihlásili Slováci?","o":["Martinskou deklarací","Pittsburskou dohodou","Referendem","Ústavou 1920"],"a":0,"e":"Martinská deklarace, 30. října 1918."},
- {"k":"mc","q":"Kdy se Masaryk vrátil do Prahy jako prezident?","o":["28. října 1918","21. prosince 1918","1. ledna 1919","29. února 1920"],"a":1,"e":"21. prosince 1918, po čtyřech letech v exilu."}
+ {"k":"mc","q":"Kdy se Masaryk vrátil do Prahy jako prezident?","o":["28. října 1918","21. prosince 1918","1. ledna 1919","29. února 1920"],"a":1,"e":"21. prosince 1918, po čtyřech letech v exilu."},
+ {"k":"tf","s":"Alois Rašín zemřel na následky atentátu.","a":true,"e":"V roce 1923 ho postřelil mladý anarchista."},
+ {"k":"tf","s":"Československo patřilo mezi deset nejprůmyslovějších zemí světa.","a":true,"e":"Zdědilo zhruba dvě třetiny průmyslu monarchie."},
+ {"k":"tf","s":"Masaryk se o vzniku státu dozvěděl z telegramu.","a":true,"e":"Byl zrovna ve Washingtonu."},
+ {"k":"tf","s":"Po Masarykovi se prezidentem stal Konrad Henlein.","a":false,"e":"Prezidentem se v roce 1935 stal Edvard Beneš."},
+ {"k":"tf","s":"Slováci se k novému státu přihlásili až v roce 1920.","a":false,"e":"Martinskou deklarací už 30. října 1918."},
+ {"k":"mc","q":"Kolik zhruba Němců žilo v Československu?","o":["300 tisíc","1 milion","3 miliony","6 milionů"],"a":2,"e":"Asi 3 miliony, zhruba čtvrtina obyvatel."},
+ {"k":"mc","q":"Kdo byli „muži 28. října“?","o":["Politici, kteří v Praze vyhlásili stát","Legionáři v Rusku","Masarykovi synové","Šéfové Baťových továren"],"a":0,"e":"Rašín, Švehla, Soukup, Stříbrný a Šrobár."},
+ {"k":"mc","q":"Čím je Baťa známý v obchodě dodnes?","o":["Cenami končícími devítkou","Slevovými kupóny","Prodejem na splátky","Nákupními vozíky"],"a":0,"e":"Baťovské ceny."},
+ {"k":"mc","q":"Která strana vyhrála volby v roce 1935?","o":["Sudetoněmecká strana","Komunistická strana","Agrární strana","Národní socialisté"],"a":0,"e":"Henleinova strana napojená na Hitlera."},
+ {"k":"who","c":["Majitel obuvnické firmy","Ze Zlína udělal město s domky a školami","Jeho motto: Náš zákazník, náš pán"],"o":["Tomáš Baťa","Alois Rašín","Antonín Švehla","Emil Škoda"],"a":0,"e":"Tomáš Baťa."},
+ {"k":"pairs","h":"Spoj osobnost s tím, čím se proslavila","p":[{"l":"Alois Rašín","r":"Otec československé koruny"},{"l":"Tomáš Baťa","r":"Obuvnické impérium ve Zlíně"},{"l":"Konrad Henlein","r":"Vůdce Sudetoněmecké strany"},{"l":"M. R. Štefánik","r":"Astronom a generál"}]},
+ {"k":"seq","items":[{"t":"Vyhlášení Československa","y":"1918"},{"t":"Rašín zavádí československou korunu","y":"1919"},{"t":"Nová ústava a volební právo žen","y":"1920"},{"t":"Henleinova strana vyhrává volby","y":"1935"}]},
+ {"k":"map","q":"Kde leželo pohraničí s německou většinou, kterému se později říkalo Sudety?","a":"sudety","e":"Pás podél hranic s Německem a Rakouskem."},
+ {"k":"map","q":"Ťukni na Podkarpatskou Rus, nejvýchodnější část republiky.","a":"podkarpatska","e":"Úplně na východě, za Slovenskem."}
 ]},
 {"id": 2, "y": "1938", "n": "Mnichov", "t": "Zrada spojenců a ztráta pohraničí", "badge": {"i": "Ř", "n": "Řopík"}, "art": "mobilizační vyhláška ze září 1938","items":[
  {"k":"story","big":"1938","ic":"map","h":"Obklíčení","p":["V březnu 1938 Hitler připojí Rakousko. Československo je najednou ze tří stran obklopené Německem.","Henlein dostane z Berlína jasný pokyn: klást Praze takové požadavky, aby je nikdy nemohla splnit. V dubnu je vyhlásí v Karlových Varech."],"w":"Henleinova taktika v jedné větě: chtít vždycky o kousek víc, než ti dají.","d":"1938-03"},
@@ -39,7 +53,21 @@
  {"k":"mc","q":"Které státy podepsaly Mnichovskou dohodu?","o":["Německo, Itálie, Británie, Francie","Německo, Polsko, Maďarsko, Itálie","Německo, SSSR, Británie, Francie","Německo, Rakousko, Itálie, Británie"],"a":0,"e":"Hitler, Mussolini, Chamberlain a Daladier."},
  {"k":"mc","q":"Co byl řopík?","o":["Druh tanku","Lehký betonový bunkr","Pohraniční policista","Vojenská polní kuchyně"],"a":1,"e":"Lehký objekt opevnění, podle zkratky ŘOP."},
  {"k":"mc","q":"Proč Beneš dohodu přijal?","o":["Souhlasil s ní","Bez spojenců by válka byla beznadějná","Armáda odmítla bojovat","Rozhodlo referendum"],"a":1,"e":"Bojovat sám proti Německu považoval za sebevraždu národa."},
- {"k":"mc","q":"Jak se oficiálně jmenoval stát po Mnichovu?","o":["Protektorát Čechy a Morava","Česko-Slovenská republika","Česká republika","Republika československá"],"a":1,"e":"Se spojovníkem, Slovensko získalo autonomii."}
+ {"k":"mc","q":"Jak se oficiálně jmenoval stát po Mnichovu?","o":["Protektorát Čechy a Morava","Česko-Slovenská republika","Česká republika","Republika československá"],"a":1,"e":"Se spojovníkem, Slovensko získalo autonomii."},
+ {"k":"tf","s":"Řopík je přezdívka malého betonového bunkru.","a":true,"e":"Podle zkratky ŘOP, Ředitelství opevňovacích prací."},
+ {"k":"tf","s":"Pohraniční opevnění padlo do německých rukou po těžkých bojích.","a":false,"e":"Padlo bez jediného výstřelu."},
+ {"k":"tf","s":"Po Mnichovu přišla republika asi o třetinu území.","a":true,"e":"A zhruba o třetinu obyvatel."},
+ {"k":"tf","s":"Chamberlainův slib míru vydržel přes deset let.","a":false,"e":"Vydržel necelý rok."},
+ {"k":"mc","q":"Kolik dní dostalo Československo na vydání pohraničí?","o":["3","10","30","90"],"a":1,"e":"Deset dní."},
+ {"k":"mc","q":"Co si v listopadu 1938 vzalo Maďarsko?","o":["Jih Slovenska","Těšínsko","Šumavu","Jižní Moravu"],"a":0,"e":"Jižní část Slovenska."},
+ {"k":"mc","q":"Čím Hitler v březnu 1939 Háchovi vyhrožoval?","o":["Bombardováním Prahy","Zatčením vlády","Hladomorem","Uzavřením hranic"],"a":0,"e":"Výhrůžkou bombardování Prahy ho donutil souhlasit s okupací."},
+ {"k":"mc","q":"Kdy vyhlásila vláda všeobecnou mobilizaci?","o":["23. září 1938","28. října 1938","15. března 1939","1. května 1938"],"a":0,"e":"23. září 1938, týden před Mnichovem."},
+ {"k":"who","c":["Francouzský premiér","Podepsal Mnichovskou dohodu","Jeho země měla s ČSR spojeneckou smlouvu"],"o":["Édouard Daladier","Neville Chamberlain","Benito Mussolini","Winston Churchill"],"a":0,"e":"Édouard Daladier."},
+ {"k":"pairs","h":"Spoj osobnost s její rolí v roce 1938","p":[{"l":"Neville Chamberlain","r":"Britský premiér"},{"l":"Édouard Daladier","r":"Francouzský premiér"},{"l":"Emil Hácha","r":"Prezident druhé republiky"},{"l":"Jan Syrový","r":"Generál, oznámil přijetí dohody"}]},
+ {"k":"seq","items":[{"t":"Připojení Rakouska k Německu","y":"3/1938"},{"t":"Mnichovská dohoda","y":"9/1938"},{"t":"Beneš abdikuje","y":"10/1938"},{"t":"Slovensko vyhlašuje samostatnost","y":"3/1939"}]},
+ {"k":"map","q":"Které území zabralo po Mnichovu Polsko?","a":"tesin","e":"Těšínsko, hned na začátku října 1938."},
+ {"k":"map","q":"Co si v listopadu 1938 vzalo Maďarsko?","a":"jih","e":"Jih Slovenska, včetně Košic."},
+ {"k":"map","q":"Které území musela republika vydat Německu?","a":"sudety","e":"Pohraničí, kterému se říkalo Sudety."}
 ]},
 {"id": 3, "y": "1939–1945", "n": "Protektorát a válka", "t": "Heydrich, Lidice, odboj, povstání", "badge": {"i": "⛑", "n": "Parašutista"}, "art": "protektorátní potravinový lístek", "serious": true,"items":[
  {"k":"story","big":"15. 3.","ic":"snow","h":"Okupace","p":["15. března 1939 ráno obsadí německá armáda zbytek Čech a Moravy. Druhý den Hitler na Pražském hradě vyhlásí Protektorát Čechy a Morava.","Hácha zůstává státním prezidentem, ale skutečnou moc má říšský protektor. Slovensko je samostatný stát v čele s Jozefem Tisem, spojenec Německa."],"w":"Ten den v Praze sněžilo. Na fotkách stojí lidé u silnic a hrozí projíždějícím vojákům pěstmi.","d":"1939-03-15"},
@@ -62,7 +90,20 @@
  {"k":"mc","q":"Kdo zradil parašutisty?","o":["Karel Čurda","Emil Hácha","Jan Kubiš","Josef Valčík"],"a":0,"e":"Karel Čurda, po válce popraven."},
  {"k":"mc","q":"Kde se parašutisté ukrývali naposledy?","o":["Na Pražském hradě","V kryptě kostela v Resslově ulici","V Lidicích","V Terezíně"],"a":1,"e":"Kostel sv. Cyrila a Metoděje, dnes památník."},
  {"k":"mc","q":"Kdo vládl za války na Slovensku?","o":["Andrej Hlinka","Jozef Tiso","Alexander Dubček","Milan Hodža"],"a":1,"e":"Jozef Tiso, Slovenský stát byl spojencem Německa."},
- {"k":"mc","q":"Kdo osvobodil Plzeň?","o":["Rudá armáda","Američané","Britové","Povstalci sami"],"a":1,"e":"Armáda generála Pattona."}
+ {"k":"mc","q":"Kdo osvobodil Plzeň?","o":["Rudá armáda","Američané","Britové","Povstalci sami"],"a":1,"e":"Armáda generála Pattona."},
+ {"k":"tf","s":"17. listopad je Mezinárodním dnem studentstva kvůli událostem roku 1939.","a":true,"e":"Zavření škol a popravy studentů."},
+ {"k":"tf","s":"Nicholas Winton se svým činem celý život chlubil.","a":false,"e":"Padesát let o tom mlčel."},
+ {"k":"tf","s":"Pražskému povstání pomohla i divize Vlasovců.","a":true,"e":"Rusové, kteří původně bojovali na německé straně."},
+ {"k":"tf","s":"Osadu Ležáky potkal stejný osud jako Lidice.","a":true,"e":"O dva týdny později."},
+ {"k":"mc","q":"Kolik studentů poslali nacisté v listopadu 1939 do koncentračního tábora?","o":["asi 120","asi 1 200","asi 12 000","žádného"],"a":1,"e":"Asi 1 200."},
+ {"k":"mc","q":"Kolik československých letců sloužilo v RAF?","o":["asi 250","asi 2 500","asi 25 000","asi 80"],"a":1,"e":"Asi 2 500."},
+ {"k":"mc","q":"Kudy prošla většina protektorátních Židů?","o":["Ghettem v Terezíně","Lidicemi","Jáchymovem","Plzní"],"a":0,"e":"Terezín, pak vyhlazovací tábory na východě."},
+ {"k":"mc","q":"Kdy vjela Rudá armáda do Prahy?","o":["5. května 1945","6. května 1945","9. května 1945","15. března 1939"],"a":2,"e":"9. května, kdy už Němci z velké části odešli."},
+ {"k":"who","c":["Student medicíny","Postřelen na demonstraci 28. října 1939","Jeho pohřeb přerostl v protest"],"o":["Jan Opletal","Jan Palach","Jan Kubiš","Jan Zajíc"],"a":0,"e":"Jan Opletal."},
+ {"k":"pairs","h":"Spoj osobnost s tím, co udělala","p":[{"l":"Reinhard Heydrich","r":"Vyhlásil v protektorátu stanné právo"},{"l":"Jan Kubiš","r":"Jeho bomba Heydricha zranila"},{"l":"Karel Čurda","r":"Zradil parašutisty"},{"l":"Nicholas Winton","r":"Zachránil 669 dětí"}]},
+ {"k":"seq","items":[{"t":"Postřelení Jana Opletala","y":"10/1939"},{"t":"Heydrich přichází do Prahy","y":"9/1941"},{"t":"Vypálení Lidic","y":"6/1942"},{"t":"Osvobození Plzně","y":"5/1945"}]},
+ {"k":"map","q":"Kde vznikl v březnu 1939 samostatný Slovenský stát?","a":"slovensko","e":"Jih Slovenska už tehdy patřil Maďarsku."},
+ {"k":"map","q":"Kde ležel Protektorát Čechy a Morava?","a":"jadro","e":"Vnitrozemí Čech a Moravy, pohraničí už patřilo Německu."}
 ]},
 {"id": 4, "y": "1945–1948", "n": "Cesta k Únoru", "t": "Odsun Němců, Beneš, komunisté sílí", "badge": {"i": "Ú", "n": "Únorový svědek"}, "art": "volební lístek z roku 1946","items":[
  {"k":"story","big":"1945","ic":"pen","h":"Nový začátek s háčkem","p":["V dubnu 1945 vyhlásí nová vláda v Košicích svůj program: spojenectví se SSSR, znárodnění velkých podniků a vláda Národní fronty.","V Národní frontě jsou jen povolené strany a všechny vládnou. Opozice neexistuje. Komunisté hned obsadí klíčová ministerstva, hlavně vnitro a s ním policii."],"w":"Demokracie bez opozice je jako fotbal bez soupeře. Vyhraješ vždycky, ale nikoho to nebaví.","d":"1945-04"},
@@ -81,7 +122,19 @@
  {"k":"mc","q":"Co byla Národní fronta?","o":["Vojenská jednotka","Svazek všech povolených stran bez opozice","Opoziční hnutí","Celní hranice se SSSR"],"a":1,"e":"Všechny strany vládly, opozice nesměla vzniknout."},
  {"k":"mc","q":"Co byly Lidové milice?","o":["Ozbrojené oddíly KSČ","Hasiči","Odbojová skupina z války","Slovenská armáda"],"a":0,"e":"Ozbrojená „pěst dělnické třídy“, existovaly až do roku 1989."},
  {"k":"mc","q":"Kdo zakázal Československu Marshallův plán?","o":["Truman","Gottwald","Stalin","Beneš"],"a":2,"e":"Stalin, v Moskvě v červenci 1947."},
- {"k":"mc","q":"Proč ministři podali demisi?","o":["Chtěli odejít do důchodu","Na protest proti ovládnutí policie komunisty","Kvůli prohraným volbám","Na příkaz Beneše"],"a":1,"e":"Chtěli vyvolat předčasné volby. Nevyšlo to."}
+ {"k":"mc","q":"Proč ministři podali demisi?","o":["Chtěli odejít do důchodu","Na protest proti ovládnutí policie komunisty","Kvůli prohraným volbám","Na příkaz Beneše"],"a":1,"e":"Chtěli vyvolat předčasné volby. Nevyšlo to."},
+ {"k":"tf","s":"V Národní frontě existovala silná opozice.","a":false,"e":"Opozice nesměla vzniknout."},
+ {"k":"tf","s":"Komunisté po válce hned obsadili ministerstvo vnitra.","a":true,"e":"A s ním policii."},
+ {"k":"tf","s":"Na Slovensku vyhrála volby 1946 Demokratická strana.","a":true,"e":"Komunisté vyhráli v českých zemích."},
+ {"k":"tf","s":"Vláda nejdřív Marshallův plán jednomyslně přijala.","a":true,"e":"Pak účast po Stalinově zákazu odvolala."},
+ {"k":"mc","q":"Kde vyhlásila vláda v dubnu 1945 svůj program?","o":["V Košicích","V Praze","V Moskvě","V Londýně"],"a":0,"e":"Košický vládní program."},
+ {"k":"mc","q":"Kolik ministrů podalo v únoru 1948 demisi?","o":["5","12","20","26"],"a":1,"e":"12 z 26."},
+ {"k":"mc","q":"Jak se říká prvnímu odsunu Němců v létě 1945?","o":["Divoký odsun","Sametový odsun","Malý odsun","Tichý odsun"],"a":0,"e":"Provázelo ho násilí."},
+ {"k":"mc","q":"Kolik hlasů získali komunisté v českých zemích v roce 1946?","o":["asi 10 %","asi 25 %","asi 40 %","asi 70 %"],"a":2,"e":"Asi 40 %."},
+ {"k":"who","c":["Sovětský vůdce","V roce 1947 si zavolal delegaci do Moskvy","Zakázal účast na Marshallově plánu"],"o":["Josif Stalin","Nikita Chruščov","Leonid Brežněv","Vladimir Iljič Lenin"],"a":0,"e":"Josif Stalin."},
+ {"k":"pairs","h":"Spoj osobnost s její rolí v letech 1945–1948","p":[{"l":"Klement Gottwald","r":"Předseda komunistů a premiér"},{"l":"Jan Masaryk","r":"Ministr zahraničí"},{"l":"Edvard Beneš","r":"Přijal demisi ministrů"},{"l":"Josif Stalin","r":"Zakázal Marshallův plán"}]},
+ {"k":"seq","items":[{"t":"Košický vládní program","y":"4/1945"},{"t":"Volby s vítězstvím KSČ","y":"5/1946"},{"t":"Odmítnutí Marshallova plánu","y":"7/1947"},{"t":"Gottwald prezidentem","y":"6/1948"}]},
+ {"k":"map","q":"Odkud byli po válce vysídleni Němci a kam se pak stěhovali noví lidé?","a":"sudety","e":"Pohraničí, bývalé Sudety."}
 ]},
 {"id": 5, "y": "1948–1967", "n": "Padesátá léta", "t": "Procesy, Horáková, Stalin na Letné", "badge": {"i": "★", "n": "Úderník"}, "art": "kartička JZD", "serious": true,"items":[
  {"k":"story","big":"1950","ic":"candle","h":"Milada Horáková","p":["Po únoru začnou politické procesy. Nejznámější je proces s právničkou, političkou a bojovnicí za práva žen Miladou Horákovou, která za války přežila nacistické vězení.","Soud je předem nacvičený jako divadlo a vysílá se v rozhlase. Přestože o milost žádali Albert Einstein, Winston Churchill i další, 27. června 1950 je popravena."],"w":"Celkem bylo v 50. letech z politických důvodů popraveno přes 200 lidí a desítky tisíc skončily ve vězení.","d":"1950-06-27"},
@@ -101,7 +154,18 @@
  {"k":"mc","q":"Co bylo JZD?","o":["Jednotné zemědělské družstvo","Jízdní zkouška dopravy","Jihočeský závod dřeva","Jednotka zvláštního doprovodu"],"a":0,"e":"Do JZD museli vstoupit soukromí rolníci."},
  {"k":"mc","q":"Kde pracovali mnozí političtí vězni?","o":["V Baťových závodech","V uranových dolech na Jáchymovsku","Na stavbě metra","V zahraničí"],"a":1,"e":"Uran putoval do Sovětského svazu."},
  {"k":"mc","q":"Jak lidé přezdívali Stalinovu pomníku?","o":["Kamenný host","Fronta na maso","Velký bratr","Žižkovská věž"],"a":1,"e":"Kvůli postavám stojícím v řadě za Stalinem."},
- {"k":"mc","q":"Za jaký film získal Jiří Menzel Oscara?","o":["Hoří, má panenko","Ostře sledované vlaky","Sedmikrásky","Lásky jedné plavovlásky"],"a":1,"e":"Ostře sledované vlaky, Oscar v roce 1968."}
+ {"k":"mc","q":"Za jaký film získal Jiří Menzel Oscara?","o":["Hoří, má panenko","Ostře sledované vlaky","Sedmikrásky","Lásky jedné plavovlásky"],"a":1,"e":"Ostře sledované vlaky, Oscar v roce 1968."},
+ {"k":"tf","s":"Proces s Miladou Horákovou se vysílal v rozhlase.","a":true,"e":"Byl předem nacvičený jako divadlo."},
+ {"k":"tf","s":"Ministr Clementis zůstal na slavné fotce s Gottwaldem.","a":false,"e":"Vyretušovali ho, zbyla jen beranice."},
+ {"k":"tf","s":"Československý pavilon na Expu 58 v Bruselu propadl.","a":false,"e":"Sklidil obrovský úspěch, odtud bruselský styl."},
+ {"k":"tf","s":"Od roku 1960 se stát jmenoval ČSSR.","a":true,"e":"Československá socialistická republika."},
+ {"k":"mc","q":"Co zůstalo z Clementise na fotce s Gottwaldem?","o":["Beranice","Brýle","Ruka","Stín"],"a":0,"e":"Jeho beranice na Gottwaldově hlavě."},
+ {"k":"mc","q":"Kde vyšli v roce 1953 dělníci do ulic kvůli měnové reformě?","o":["V Plzni","V Brně","V Ostravě","V Kladně"],"a":0,"e":"V Plzni, protest byl potlačen."},
+ {"k":"mc","q":"Co byly PTP?","o":["Pracovní prapory pro nespolehlivé muže","Policejní tajná pobočka","Plán těžkého průmyslu","Pionýrské tábory"],"a":0,"e":"Pomocné technické prapory."},
+ {"k":"mc","q":"Jak se říkalo rolníkům, kteří nechtěli do JZD?","o":["Kulaci","Úderníci","Kolchozníci","Chalupníci"],"a":0,"e":"Kulak mohl přijít o všechno."},
+ {"k":"who","c":["Prezident od roku 1953","Nastoupil po Gottwaldovi","Za něj přišla měnová reforma"],"o":["Antonín Zápotocký","Antonín Novotný","Rudolf Slánský","Ludvík Svoboda"],"a":0,"e":"Antonín Zápotocký."},
+ {"k":"pairs","h":"Spoj osobnost s tím, čím je známá","p":[{"l":"Milada Horáková","r":"Popravena po vykonstruovaném procesu"},{"l":"Rudolf Slánský","r":"Generální tajemník KSČ"},{"l":"Antonín Zápotocký","r":"Prezident po Gottwaldovi"},{"l":"Jiří Menzel","r":"Oscar za Ostře sledované vlaky"}]},
+ {"k":"seq","items":[{"t":"Poprava Milady Horákové","y":"1950"},{"t":"Proces se Slánským","y":"1952"},{"t":"Smrt Stalina a Gottwalda","y":"1953"},{"t":"Odhalení Stalinova pomníku","y":"1955"}]}
 ]},
 {"id": 6, "y": "1968", "n": "Pražské jaro a okupace", "t": "Dubček, 21. srpen, Jan Palach", "badge": {"i": "21", "n": "Ivane, jdi domů"}, "art": "ručně psaný plakát ze srpna 1968","items":[
  {"k":"story","big":"Jaro","ic":"flower","h":"Socialismus s lidskou tváří","p":["V lednu 1968 nahradí Novotného v čele strany Slovák Alexander Dubček. V březnu se prezidentem stane generál Ludvík Svoboda.","Padne cenzura, lidé mohou poprvé po dvaceti letech otevřeně mluvit, noviny píšou o procesech z 50. let. Komunisté chtějí socialismus, ale svobodnější."],"w":"Dubček se usmíval i na fotkách. Na šéfa komunistů to tehdy byla skoro revoluce.","d":"1968-01"},
@@ -122,7 +186,18 @@
  {"k":"mc","q":"Co znamenal „socialismus s lidskou tváří“?","o":["Návrat ke kapitalismu","Socialismus se svobodou slova a bez strachu","Vystoupení z Varšavské smlouvy","Spojení se SSSR"],"a":1,"e":"Reforma, ne pád socialismu."},
  {"k":"mc","q":"Které státy vojensky vtrhly do ČSSR?","o":["SSSR, Polsko, Maďarsko, Bulharsko","SSSR, Čína, NDR","Jen SSSR","SSSR a Jugoslávie"],"a":0,"e":"NDR se nakonec přímo nezapojila."},
  {"k":"mc","q":"Do kdy zůstala sovětská vojska?","o":["Do roku 1969","Do roku 1977","Do roku 1991","Do roku 1993"],"a":2,"e":"Poslední voják odešel v červnu 1991."},
- {"k":"mc","q":"Co pomohlo Dubčekovu pádu v dubnu 1969?","o":["Palachův čin","Oslavy hokejových výher nad SSSR","Volby","Jeho nemoc"],"a":1,"e":"Moskva výtržnosti po hokeji použila jako záminku."}
+ {"k":"mc","q":"Co pomohlo Dubčekovu pádu v dubnu 1969?","o":["Palachův čin","Oslavy hokejových výher nad SSSR","Volby","Jeho nemoc"],"a":1,"e":"Moskva výtržnosti po hokeji použila jako záminku."},
+ {"k":"tf","s":"Za Pražského jara padla cenzura.","a":true,"e":"Noviny mohly psát i o procesech z 50. let."},
+ {"k":"tf","s":"Do Československa vtrhla i vojska NDR.","a":false,"e":"Východní Německo se přímo nezapojilo."},
+ {"k":"tf","s":"Lidé strhávali cedule s názvy ulic, aby se okupanti ztratili.","a":true,"e":"A malovali šipky na Moskvu."},
+ {"k":"tf","s":"Po hokejových oslavách musel Dubček odejít z čela strany.","a":true,"e":"V dubnu 1969 ho nahradil Husák."},
+ {"k":"mc","q":"Kdo napsal manifest Dva tisíce slov?","o":["Ludvík Vaculík","Václav Havel","Alexander Dubček","Ludvík Svoboda"],"a":0,"e":"Spisovatel Ludvík Vaculík."},
+ {"k":"mc","q":"Kolik lidí zahynulo do konce roku 1968 v souvislosti s okupací?","o":["asi 13","přes 130","přes 1 300","nikdo"],"a":1,"e":"Přes 130 lidí."},
+ {"k":"mc","q":"Kde se 21. srpna bojovalo?","o":["U rozhlasu na Vinohradské","Na Pražském hradě","Na Letné","U Národního divadla"],"a":0,"e":"Kolem budovy rozhlasu."},
+ {"k":"mc","q":"Jak se jmenovala doktrína, kterou Brežněv zdůvodnil invazi?","o":["Doktrína omezené suverenity","Doktrína lidské tváře","Doktrína bratrství","Doktrína zadržování"],"a":0,"e":"Socialistická země si prý nesmí dělat, co chce."},
+ {"k":"who","c":["V únoru 1969 zopakoval Palachův čin","Následoval pochodeň č. 1","Křestní jméno má stejné jako Palach"],"o":["Jan Zajíc","Jan Opletal","Martin Šmíd","Jan Kubiš"],"a":0,"e":"Jan Zajíc."},
+ {"k":"pairs","h":"Spoj osobnost s rokem 1968","p":[{"l":"Alexander Dubček","r":"Socialismus s lidskou tváří"},{"l":"Ludvík Vaculík","r":"Manifest Dva tisíce slov"},{"l":"František Kriegel","r":"Jediný nepodepsal Moskevský protokol"},{"l":"Jan Palach","r":"Pochodeň č. 1"}]},
+ {"k":"seq","items":[{"t":"Dubček v čele strany","y":"1/1968"},{"t":"Manifest Dva tisíce slov","y":"6/1968"},{"t":"Invaze vojsk Varšavské smlouvy","y":"8/1968"},{"t":"Čin Jana Palacha","y":"1/1969"}]}
 ]},
 {"id": 7, "y": "1969–1989", "n": "Normalizace", "t": "Husák, Charta 77, život na chatě", "badge": {"i": "⌂", "n": "Chatař"}, "art": "tuzexové bony","items":[
  {"k":"story","big":"Husák","ic":"hat","h":"Návrat k „normálu“","p":["Slovák Gustáv Husák, kterého v 50. letech sami komunisté věznili, stojí v čele strany od roku 1969 a od roku 1975 je i prezidentem. Začínají prověrky, pohovory o tom, jak kdo věrně stojí za režimem: kdo souhlasil s okupací, mohl zůstat. Kdo ne, přišel o místo.","Ze strany vyletí statisíce lidí. Profesoři topí v kotelnách, novináři myjí okna. Desítky tisíc lidí emigrují."],"w":"Nikde na světě neměli topiči v kotelnách tolik doktorátů.","d":"1969-04","l":"1969"},
@@ -141,7 +216,18 @@
  {"k":"mc","q":"Co byly prověrky?","o":["Lékařské prohlídky","Pohovory, kde se zjišťovala loajalita k režimu","Kontroly v Tuzexu","Školní zkoušky"],"a":1,"e":"Kdo nesouhlasil s okupací, přišel o práci."},
  {"k":"mc","q":"Co je samizdat?","o":["Sovětský vůz","Zakázaná literatura šířená v opisech","Tajná policie","Druh chaty"],"a":1,"e":"Z ruštiny: vydávat sám."},
  {"k":"mc","q":"Co spustilo vznik Charty 77?","o":["Proces s Plastic People","Smrt Palacha","Invaze 1968","Volby 1976"],"a":0,"e":"Soud s undergroundovými muzikanty."},
- {"k":"mc","q":"Kdo byl Michail Gorbačov?","o":["Velitel okupace","Sovětský reformní vůdce od roku 1985","Československý disident","Ruský hokejista"],"a":1,"e":"Perestrojka a glasnosť uvolnily celý východní blok."}
+ {"k":"mc","q":"Kdo byl Michail Gorbačov?","o":["Velitel okupace","Sovětský reformní vůdce od roku 1985","Československý disident","Ruský hokejista"],"a":1,"e":"Perestrojka a glasnosť uvolnily celý východní blok."},
+ {"k":"tf","s":"Za normalizace emigrovaly desítky tisíc lidí.","a":true,"e":"Hlavně po prověrkách."},
+ {"k":"tf","s":"Samizdat se tiskl ve státních tiskárnách.","a":false,"e":"Opisoval se na psacích strojích přes kopírák."},
+ {"k":"tf","s":"Michail Gorbačov vládl v Moskvě od roku 1985.","a":true,"e":"Reformátor."},
+ {"k":"tf","s":"Antichartu podepisovali umělci, kteří Chartu většinou nikdy neviděli.","a":true,"e":"Režim je k tomu nutil."},
+ {"k":"mc","q":"Co byl Tuzex?","o":["Obchod se vzácným zbožím za bony","Tajná policie","Druh paneláku","Undergroundová kapela"],"a":0,"e":"Bony se získávaly za valuty."},
+ {"k":"mc","q":"Kolik času strávil Havel ve vězení v letech 1979–1983?","o":["asi rok","skoro čtyři roky","deset let","jen pár dní"],"a":1,"e":"Skoro čtyři roky."},
+ {"k":"mc","q":"Kdo prchal na podzim 1989 přes západoněmeckou ambasádu v Praze?","o":["Východoněmci","Poláci","Maďaři","Rakušané"],"a":0,"e":"Tisíce Východoněmců."},
+ {"k":"mc","q":"Co nabízel režim lidem v nepsané dohodě?","o":["Klid, byt a chatu za to, že se nebudou plést do politiky","Svobodné cestování","Vlastní firmy","Svobodné volby"],"a":0,"e":"Nestarej se o politiku a máš klid."},
+ {"k":"who","c":["Dramatik","Jeden z prvních mluvčích Charty 77","V letech 1979–1983 ve vězení"],"o":["Václav Havel","Jan Patočka","Ludvík Vaculík","Gustáv Husák"],"a":0,"e":"Václav Havel."},
+ {"k":"pairs","h":"Spoj jméno s normalizací","p":[{"l":"Gustáv Husák","r":"Prezident od roku 1975"},{"l":"Jan Patočka","r":"Mluvčí Charty, zemřel po výsleších"},{"l":"The Plastic People of the Universe","r":"Undergroundová kapela"},{"l":"Miloš Jakeš","r":"Sám jako kůl v plotě"}]},
+ {"k":"seq","items":[{"t":"Husák v čele strany","y":"1969"},{"t":"Husák se stává prezidentem","y":"1975"},{"t":"Charta 77","y":"1977"},{"t":"Jakeš nahrazuje Husáka v čele strany","y":"1987"}]}
 ]},
 {"id": 8, "y": "1989", "n": "Sametová revoluce", "t": "17. listopad, klíče, Havel na Hradě", "badge": {"i": "🔑", "n": "Klíčník"}, "art": "plakát Havel na Hrad","items":[
  {"k":"story","big":"17. 11.","ic":"candle","h":"Národní třída","p":["17. listopadu 1989 si studenti připomínají padesáté výročí uzavření vysokých škol nacisty. Povolený průvod z Albertova pokračuje do centra.","Na Národní třídě je obklíčí pohotovostní pluk a brutálně zbije. Rozšíří se fáma, že zemřel student Martin Šmíd. Není to pravda, ale lidi to vyburcuje."],"w":"„Mrtvého“ studenta hrál příslušník StB. Dodnes se neví, jestli šlo o provokaci, nebo o chaos.","d":"1989-11-17"},
@@ -160,7 +246,18 @@
  {"k":"mc","q":"Proč se 17. 11. 1989 demonstrovalo právě ten den?","o":["Výročí okupace","Padesáté výročí zavření škol nacisty","Narozeniny Havla","Výročí Palacha"],"a":1,"e":"Navazovalo to na 17. listopad 1939."},
  {"k":"mc","q":"Čím lidé na náměstích cinkali?","o":["Lžičkami","Klíči","Zvonky","Mincemi"],"a":1,"e":"Zvonění na rozloučenou s režimem."},
  {"k":"mc","q":"Co se změnilo 29. listopadu 1989?","o":["Havel byl zvolen","Z ústavy zmizela vedoucí úloha KSČ","Odešla sovětská vojska","Rozdělil se stát"],"a":1,"e":"Konec monopolu komunistů."},
- {"k":"mc","q":"Kdy byly první svobodné volby?","o":["Prosinec 1989","Červen 1990","Leden 1993","Červen 1992"],"a":1,"e":"8. a 9. června 1990."}
+ {"k":"mc","q":"Kdy byly první svobodné volby?","o":["Prosinec 1989","Červen 1990","Leden 1993","Červen 1992"],"a":1,"e":"8. a 9. června 1990."},
+ {"k":"tf","s":"Občanské fórum vzniklo v Činoherním klubu.","a":true,"e":"19. listopadu 1989."},
+ {"k":"tf","s":"Na Letné se sešlo přes půl milionu lidí.","a":true,"e":"Největší demonstrace revoluce."},
+ {"k":"tf","s":"Ostnatý drát na hranicích s Rakouskem zůstal až do roku 1993.","a":false,"e":"Přestřihli ho už v prosinci 1989."},
+ {"k":"tf","s":"„Mrtvého“ studenta prý hrál příslušník StB.","a":true,"e":"Dodnes se neví, jestli šlo o provokaci."},
+ {"k":"mc","q":"Jak se jmenoval slovenský protějšek Občanského fóra?","o":["Verejnosť proti násiliu","HZDS","Demokratická strana","Charta 77"],"a":0,"e":"VPN."},
+ {"k":"mc","q":"Jaké heslo měla revoluce?","o":["Máme holé ruce","Ivane, jdi domů","Kdo nekrade, okrádá rodinu","O nás bez nás"],"a":0,"e":"Máme holé ruce."},
+ {"k":"mc","q":"Kdo jmenoval vládu národního porozumění?","o":["Gustáv Husák","Václav Havel","Alexander Dubček","Miloš Jakeš"],"a":0,"e":"Husák, a pak abdikoval."},
+ {"k":"mc","q":"Kam vyráželi lidé po otevření hranic nakupovat?","o":["Do Rakouska","Do Polska","Do SSSR","Do Maďarska"],"a":0,"e":"Pro banány a elektroniku."},
+ {"k":"who","c":["Jmenoval vládu národního porozumění","Pak abdikoval","Prezidentem byl od roku 1975"],"o":["Gustáv Husák","Miloš Jakeš","Marián Čalfa","Ladislav Adamec"],"a":0,"e":"Gustáv Husák."},
+ {"k":"pairs","h":"Spoj jméno s listopadem 1989","p":[{"l":"Václav Havel","r":"V čele Občanského fóra"},{"l":"Marián Čalfa","r":"Premiér vlády národního porozumění"},{"l":"Alexander Dubček","r":"Předseda parlamentu"},{"l":"Martin Šmíd","r":"Fáma o mrtvém studentovi"}]},
+ {"k":"seq","items":[{"t":"Zásah na Národní třídě","y":"17. 11."},{"t":"Vznik Občanského fóra","y":"19. 11."},{"t":"Generální stávka","y":"27. 11."},{"t":"Konec vedoucí úlohy KSČ v ústavě","y":"29. 11."}]}
 ]},
 {"id": 9, "y": "1990–1998", "n": "Transformace a rozchod", "t": "Kupónky, Klaus, vznik ČR 1993", "badge": {"i": "Kč", "n": "Kupónový milionář"}, "art": "kupónová knížka","items":[
  {"k":"story","big":"Pomlčka","ic":"pen","h":"Pomlčková válka","p":["Hned v roce 1990 se politici přou o název státu. Slováci chtějí pomlčku, Česko-slovensko, aby bylo jejich jméno vidět. Češi ne.","Kompromis: Česká a Slovenská Federativní Republika, ČSFR. Byl to první signál, že společný stát praská."],"w":"Celá země se týdny hádala o jedno vodorovné čárkovité znaménko.","d":"1990-04"},
@@ -179,7 +276,19 @@
  {"k":"mc","q":"Kde se Klaus s Mečiarem dohodli na rozdělení?","o":["Na Pražském hradě","Ve vile Tugendhat v Brně","V Bratislavě","Ve Vídni"],"a":1,"e":"V srpnu 1992."},
  {"k":"mc","q":"Co byla opoziční smlouva?","o":["Dohoda ČSSD a ODS, že ODS bude tolerovat vládu ČSSD","Smlouva s NATO","Dohoda o rozdělení státu","Mírová smlouva se Slovenskem"],"a":0,"e":"Vláda Miloše Zemana 1998–2002."},
  {"k":"mc","q":"Proč se pádu Klausovy vlády říká Sarajevský atentát?","o":["Klaus byl v Sarajevu, když ho koaliční partneři vyzvali k demisi","Na Klause tam stříleli","Vláda tam zasedala","Byl to název operace"],"a":0,"e":"Listopad 1997."},
- {"k":"mc","q":"Kdo se stal prvním prezidentem ČR?","o":["Václav Klaus","Václav Havel","Miloš Zeman","Alexander Dubček"],"a":1,"e":"Václav Havel, v lednu 1993."}
+ {"k":"mc","q":"Kdo se stal prvním prezidentem ČR?","o":["Václav Klaus","Václav Havel","Miloš Zeman","Alexander Dubček"],"a":1,"e":"Václav Havel, v lednu 1993."},
+ {"k":"tf","s":"Kupónová knížka stála zhruba tisíc korun.","a":true,"e":"Body se pak měnily za akcie."},
+ {"k":"tf","s":"Ve volbách 1992 vyhrála v Česku i na Slovensku stejná strana.","a":false,"e":"V Česku ODS, na Slovensku HZDS."},
+ {"k":"tf","s":"David Černý nabarvil sovětský tank narůžovo.","a":true,"e":"Skandál byl obrovský."},
+ {"k":"tf","s":"Restituce znamenaly vracení majetku původním majitelům.","a":true,"e":"Vedle prodeje a kupónové privatizace."},
+ {"k":"mc","q":"Jak se nakonec jmenoval stát po pomlčkové válce?","o":["Česká a Slovenská Federativní Republika","Česko-Slovensko","Československá socialistická republika","Česká republika"],"a":0,"e":"ČSFR."},
+ {"k":"mc","q":"Co se v roce 1991 rozpustilo spolu s Varšavskou smlouvou?","o":["RVHP","NATO","Evropská unie","Národní fronta"],"a":0,"e":"Hospodářská RVHP."},
+ {"k":"mc","q":"Kam se s penězi akcionářů odstěhoval Viktor Kožený?","o":["Na Bahamy","Do Švýcarska","Do Monaka","Do Kanady"],"a":0,"e":"Na Bahamy."},
+ {"k":"mc","q":"Kdy vznikla samostatná Česká republika?","o":["1. 1. 1993","17. 11. 1989","1. 5. 2004","28. 10. 1918"],"a":0,"e":"1. ledna 1993."},
+ {"k":"who","c":["Jako prezident federace abdikoval","V lednu 1993 zvolen prezidentem ČR","Dříve dramatik a disident"],"o":["Václav Havel","Václav Klaus","Alexander Dubček","Marián Čalfa"],"a":0,"e":"Václav Havel."},
+ {"k":"pairs","h":"Spoj jméno s 90. léty","p":[{"l":"Václav Klaus","r":"Kupónová privatizace"},{"l":"Vladimír Mečiar","r":"Vůdce HZDS"},{"l":"Viktor Kožený","r":"Harvardské fondy"},{"l":"David Černý","r":"Růžový tank"}]},
+ {"k":"seq","items":[{"t":"Pomlčková válka","y":"1990"},{"t":"Odchod sovětských vojsk","y":"1991"},{"t":"Vznik samostatné ČR","y":"1993"},{"t":"Povodně na Moravě a pád Klause","y":"1997"}]},
+ {"k":"map","q":"Kde vznikla 1. ledna 1993 Slovenská republika? Ťukni na kteroukoli její část.","a":["slovensko","jih"],"e":"Celé dnešní Slovensko."}
 ]},
 {"id": 10, "y": "1998–2010", "n": "NATO, EU a vlády", "t": "1999 NATO, 2004 EU, předsednictví 2009", "badge": {"i": "EU", "n": "Evropan"}, "art": "pas s hvězdičkami EU","items":[
  {"k":"story","big":"1999","ic":"shield","h":"Vítej v NATO","p":["12. března 1999 vstoupí Česko spolu s Polskem a Maďarskem do NATO. Poprvé v dějinách je země ve vojenském spojenectví, které si sama vybrala.","O pár dní později NATO začne bombardovat Jugoslávii kvůli Kosovu. Nový člen hned řeší, co spojenectví znamená v praxi."],"w":"Po Mnichovu byla spojenecká smlouva prázdné slovo. Tentokrát chtělo Česko mít jistotu podpisu s celým Západem.","d":"1999-03-12"},
@@ -198,6 +307,17 @@
  {"k":"mc","q":"Kdy Česko vstoupilo do EU?","o":["1. 1. 1993","12. 3. 1999","1. 5. 2004","21. 12. 2007"],"a":2,"e":"1. května 2004."},
  {"k":"mc","q":"Co přinesl vstup do Schengenu?","o":["Euro","Konec pasových kontrol na většině hranic","Vstup do NATO","Povinnou vojnu"],"a":1,"e":"Od prosince 2007."},
  {"k":"mc","q":"Kdo byl druhým prezidentem ČR?","o":["Miloš Zeman","Václav Klaus","Jan Fischer","Vladimír Špidla"],"a":1,"e":"Václav Klaus, 2003–2013."},
- {"k":"mc","q":"Které nové strany uspěly ve volbách 2010?","o":["ANO a Piráti","TOP 09 a Věci veřejné","SPD a STAN","Zelení a KDU-ČSL"],"a":1,"e":"Obě vstoupily do Nečasovy vlády."}
+ {"k":"mc","q":"Které nové strany uspěly ve volbách 2010?","o":["ANO a Piráti","TOP 09 a Věci veřejné","SPD a STAN","Zelení a KDU-ČSL"],"a":1,"e":"Obě vstoupily do Nečasovy vlády."},
+ {"k":"tf","s":"Česko vstoupilo do NATO spolu s Polskem a Maďarskem.","a":true,"e":"12. března 1999."},
+ {"k":"tf","s":"V referendu o vstupu do EU řekla ano asi čtvrtina voličů.","a":false,"e":"Asi 77 %."},
+ {"k":"tf","s":"Při povodních 2002 zatopila voda i pražské metro.","a":true,"e":"Florenc stála celá pod vodou."},
+ {"k":"tf","s":"Klause zvolil parlament prezidentem hned v prvním kole.","a":false,"e":"Až po několika neúspěšných kolech."},
+ {"k":"mc","q":"Kolik voličů řeklo v referendu ano vstupu do EU?","o":["asi 37 %","asi 57 %","asi 77 %","asi 97 %"],"a":2,"e":"Asi 77 %."},
+ {"k":"mc","q":"Kdy vstoupilo Česko do Schengenu?","o":["V prosinci 2007","V květnu 2004","V březnu 1999","V lednu 1993"],"a":0,"e":"Hraniční kontroly s většinou sousedů zmizely."},
+ {"k":"mc","q":"Kdo vedl úřednickou vládu po pádu Topolánka?","o":["Jan Fischer","Petr Nečas","Jiří Paroubek","Vladimír Špidla"],"a":0,"e":"Jan Fischer."},
+ {"k":"mc","q":"Za co demonstrovali lidé na přelomu let 2000 a 2001?","o":["Za nezávislost České televize","Za vstup do NATO","Za přijetí eura","Proti povodním"],"a":0,"e":"Televizní krize."},
+ {"k":"who","c":["Premiér po volbách 2010","Ve vládě s ním byly nové strany TOP 09 a Věci veřejné","Vystřídal úřednickou vládu"],"o":["Petr Nečas","Mirek Topolánek","Václav Klaus","Jan Fischer"],"a":0,"e":"Petr Nečas."},
+ {"k":"pairs","h":"Spoj jméno s lety 1998–2010","p":[{"l":"Miloš Zeman","r":"Premiér díky opoziční smlouvě"},{"l":"Mirek Topolánek","r":"Vláda padla při předsednictví EU"},{"l":"Jan Fischer","r":"Úřednická vláda"},{"l":"David Černý","r":"Socha Entropa"}]},
+ {"k":"seq","items":[{"t":"Vstup do NATO","y":"1999"},{"t":"Ničivé povodně v Čechách","y":"2002"},{"t":"Vstup do Evropské unie","y":"2004"},{"t":"Vstup do Schengenu","y":"2007"}]}
 ]}
 ]
